@@ -14,12 +14,16 @@ and selection are part of the request fence.
 
 Scoped inventory and build consumers read actual persisted snapshots/job states.
 The workspace Alerts page reads scoped rules/events and fences workspace/session
-changes. Its event history is separate from personal in-app notifications.
+changes. Its event history is separate from personal in-app read state.
+The [workspace inbox](/guides/workspace-inbox/) and bell share scoped snapshots,
+bounded visible polling and current account/epoch selection fences. Old personal
+inbox stores and SSE consumers are retired. Read actions use revision/snapshot
+checks and server counts rather than optimistic unread decrements.
 Build progress uses structured codes, not raw subprocess streams.
 Unavailable/unknown amounts are not zero and missing observations are not healthy.
 
 Legacy Community SSE uses authenticated fetch-based streams where supported.
-Queued notifications are discarded on disable/logout/unmount. Hosted unavailable
+Hosted unavailable
 families stay quiet. General legacy cross-instance cache/stream/job migration
 is not inferred from these client request fences.
 

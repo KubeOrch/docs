@@ -29,6 +29,13 @@ not certify a published binary, every architecture, every CNI or a hosted servic
 
 ## Remaining gates
 
+The later personal workspace-inbox source slice replaces global notices/streams
+with explicit self follows of canonical Observe rules, bounded current-authority
+snapshots and durable personal read state. Legacy records expose only original-owner
+metadata/archive without invented tenant provenance. See
+[Personal Workspace Inbox](/guides/workspace-inbox/). This adds no deployment
+execution or external channel side effects.
+
 The later workspace Observe-alert source slice adds finite failed Pod/Job rules,
 immutable UID-deduplicated events, current authority/source fencing and optional
 encrypted channel delivery with permanent attempt records. It retires old global
