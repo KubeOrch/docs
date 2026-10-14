@@ -29,6 +29,13 @@ not certify a published binary, every architecture, every CNI or a hosted servic
 
 ## Remaining gates
 
+The later scoped Compose-upload source slice adds persisted workspace/environment/
+namespace import jobs, safe positive analysis, cancellation and explicitly reviewed
+new Application drafts. Original-owner migration replaces old inputs with fresh
+bounded reanalysis. Git/Nixpacks and existing-workflow import mutation are unavailable.
+See [Importing Compose Definitions](/guides/importing-projects/). This does not close
+other legacy ownership families or establish a published release/deployment.
+
 The later workspace-extension source slice replaces personal catalog preferences
 with explicit workspace status/revisions and original-owner migration. The
 component picker uses the workflow's canonical workspace. See

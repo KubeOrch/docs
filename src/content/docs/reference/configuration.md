@@ -34,6 +34,12 @@ write ignored config; a read-only/missing config cannot be treated as durable
 automatic key provisioning. Missing encryption closes scoped credential writes.
 Changing an encryption key requires a data/credential migration, not a blind edit.
 
+Scoped import jobs use the persistent encryption key for pending uploaded input.
+Missing encryption or failed job indexes makes imports unavailable; plaintext uploads
+are not persisted or exposed as a fallback. Keep matching Core/UI revisions and
+stop legacy import workers before the scoped schema upgrade. Supported imports
+analyze Compose uploads only; no Git or registry credentials are needed.
+
 ## Built-in and provider authentication
 
 ```yaml
