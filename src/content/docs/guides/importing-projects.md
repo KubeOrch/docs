@@ -1,96 +1,35 @@
 ---
 title: Importing Projects
-description: How to import Docker Compose files and Git repositories into KubeOrch workflows.
+description: Legacy import boundaries and safe preparation of scoped definitions.
 ---
 
-KubeOrch can automatically convert existing projects into visual workflows, saving you from manually recreating infrastructure.
+Community retains legacy Docker Compose/Git import code. Hosted mode disables
+the legacy import family. Import output is not evidence of workspace ownership,
+a safe source build or a deployment.
 
-## Supported Import Sources
+## Scoped preparation
 
-| Source | How It Works |
-|--------|-------------|
-| **Docker Compose file** | Upload a `docker-compose.yml` file directly |
-| **GitHub repository** | Provide a GitHub URL -- KubeOrch clones and detects compose files |
-| **GitLab repository** | Provide a GitLab URL |
-| **Generic Git URL** | Any `.git` URL |
+For the Stage 1 application path, prepare a saved definition explicitly inside
+the chosen workspace/environment. Review resource kinds, namespaces, canonical
+labels and external secret references. Do not paste credentials, kubeconfigs,
+environment secrets or raw Secret values into desired state.
 
-## What Gets Converted
+Saving and [exporting manifests](/guides/workflow-lifecycle/) performs no apply.
+Preserve an original input snapshot outside the platform before converting a
+project. Unknown or ambiguous desired-state shapes can remain unavailable under
+restricted namespace authorization.
 
-The import system analyzes your Docker Compose file and creates equivalent Kubernetes resources:
+## Legacy import compatibility
 
-| Docker Compose | Kubernetes (KubeOrch Node) |
-|---------------|---------------------------|
-| `services:` entry | **Deployment** node (with image, ports, replicas) |
-| `ports:` mapping | **Service** node (ClusterIP/NodePort) |
-| `environment:` vars | **ConfigMap** or env vars on the Deployment |
-| `volumes:` named | **PersistentVolumeClaim** node |
-| `depends_on:` | **Edges** connecting dependent services |
-| `build:` context | Flagged for Nixpacks build (source-to-image) |
+Legacy uploads/Git analysis can populate unassigned owner workflows. Assigned
+workspace workflows cannot be mutated through legacy indirect import paths.
+Automatic migration is unsupported. Complete legacy runs and close streams
+before any explicit original-owner workspace migration.
 
-## Import Flow
+Legacy repository/branch import fields are not accepted source-build authority.
+Current [confined builds](/guides/community-builds/) require a saved application,
+full pinned commit, approved public HTTPS origin and stored registry reference.
+Nixpacks, custom build arguments and network package installation are unavailable.
 
-### File Upload
-
-1. Click **Import** in the workflow canvas toolbar
-2. Select **Upload File**
-3. Choose your `docker-compose.yml` file
-4. Preview the detected services, suggested nodes, and edges
-5. Adjust if needed, then click **Apply**
-
-### Git Repository
-
-1. Click **Import** in the workflow canvas toolbar
-2. Select **From Git**
-3. Paste the repository URL (e.g., `https://github.com/org/project`)
-4. Optionally specify a branch (defaults to `main`)
-5. KubeOrch clones the repo (progress streamed via SSE), detects compose files, and analyzes
-6. Preview and apply
-
-### API Usage
-
-#### Synchronous (file upload)
-
-```bash
-# Upload a docker-compose.yml
-curl -X POST http://localhost:3000/v1/api/import/upload \
-  -H "Authorization: Bearer <token>" \
-  -F "file=@docker-compose.yml"
-```
-
-#### Asynchronous (Git repository)
-
-```bash
-# Start analysis (returns session ID for long-running clone operations)
-curl -X POST http://localhost:3000/v1/api/import/analyze \
-  -H "Authorization: Bearer <token>" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "source": "github",
-    "url": "https://github.com/org/project",
-    "branch": "main"
-  }'
-
-# Poll session status or stream via SSE
-curl http://localhost:3000/v1/api/import/:sessionId
-curl http://localhost:3000/v1/api/import/:sessionId/stream  # SSE
-```
-
-## Auto-Layout
-
-Imported nodes are automatically positioned on the canvas using the layout engine. The engine:
-
-1. Groups services with their related resources (Service, ConfigMap, PVC)
-2. Arranges dependent services vertically based on `depends_on` relationships
-3. Spaces nodes to avoid overlap
-
-## Source Builds
-
-If a Docker Compose service uses `build:` instead of `image:`, KubeOrch flags it for a source-to-image build. The build config includes:
-
-- **repoUrl** -- Git repository URL
-- **branch** -- Target branch
-- **buildContext** -- Docker build context path
-- **useNixpacks** -- Whether to use Nixpacks (auto-detected)
-- **dockerfile** -- Path to Dockerfile (if not using Nixpacks)
-
-Users can trigger the build from the Build page, which clones the repo, builds the image with Nixpacks, and pushes to a configured container registry.
+There is no documented hosted Git-clone example here because that operation is
+closed. Use [API contracts](/reference/rest-api/) for the selected source.

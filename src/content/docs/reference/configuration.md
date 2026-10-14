@@ -1,153 +1,89 @@
 ---
 title: Configuration Reference
-description: All configuration options for the KubeOrch Core backend and UI frontend.
+description: Exact Core, UI, Agent, MCP and operator build configuration names.
 ---
 
-## Core Backend Configuration
+Core loads `config.yaml` from its working directory through Viper. Flat YAML
+keys use a **KUBEORCH_ process environment prefix**. For example, YAML
+`MONGO_URI` maps to `KUBEORCH_MONGO_URI`, not unprefixed `MONGO_URI`.
+Use structured YAML for nested `AUTH` provider configuration rather than
+assuming arbitrary nested environment names.
 
-The core backend is configured via a `config.yaml` file and/or environment variables. Viper is used for configuration loading with environment variable overrides.
+## Core flat settings
 
-### Core Settings
+| YAML key | Environment override | Default / meaning |
+| --- | --- | --- |
+| `PORT` | `KUBEORCH_PORT` | 3000 |
+| `GIN_MODE` | `KUBEORCH_GIN_MODE` | debug; select release for candidate runtime |
+| `LOG_LEVEL` | `KUBEORCH_LOG_LEVEL` | info |
+| `MONGO_URI` | `KUBEORCH_MONGO_URI` | Local kubeorch DB by default |
+| `JWT_SECRET` | `KUBEORCH_JWT_SECRET` | Private persistent signing key |
+| `ENCRYPTION_KEY` | `KUBEORCH_ENCRYPTION_KEY` | Private persistent encryption input |
+| `DEPLOYMENT_MODE` | `KUBEORCH_DEPLOYMENT_MODE` | community; hosted closes unsafe legacy surfaces |
+| `CORS_ALLOWED_ORIGINS` | `KUBEORCH_CORS_ALLOWED_ORIGINS` | Exact browser origins; localhost:3001 default |
+| `BASE_URL` | `KUBEORCH_BASE_URL` | External Core origin for auth callbacks |
+| `FRONTEND_URL` | `KUBEORCH_FRONTEND_URL` | External browser UI origin |
+| `INVITE_CODE` | `KUBEORCH_INVITE_CODE` | Operator-managed later-user invite |
+| `REGENERATE_INVITE_AFTER_SIGNUP` | `KUBEORCH_REGENERATE_INVITE_AFTER_SIGNUP` | Non-admin signup rotation option |
+| `TOKEN_REFRESH_MAX_AGE_DAYS` | `KUBEORCH_TOKEN_REFRESH_MAX_AGE_DAYS` | 7 |
+| `TEMPLATES_DIR` | `KUBEORCH_TEMPLATES_DIR` | ./templates |
+| `CLUSTER_LOG_TTL_HOURS` | `KUBEORCH_CLUSTER_LOG_TTL_HOURS` | 24 |
 
-| Key | Env Variable | Default | Description |
-|-----|-------------|---------|-------------|
-| `PORT` | `PORT` | `3000` | HTTP server port |
-| `GIN_MODE` | `GIN_MODE` | `debug` | Gin mode (`debug`, `release`, `test`) |
-| `LOG_LEVEL` | `LOG_LEVEL` | `info` | Log level (`debug`, `info`, `warn`, `error`) |
+Generate random keys privately and persist them across restarts. Bootstrap may
+write ignored config; a read-only/missing config cannot be treated as durable
+automatic key provisioning. Missing encryption closes scoped credential writes.
+Changing an encryption key requires a data/credential migration, not a blind edit.
 
-### Database
-
-| Key | Env Variable | Default | Description |
-|-----|-------------|---------|-------------|
-| `MONGO_URI` | `MONGO_URI` | -- | MongoDB connection URI (required) |
-
-The database name is extracted from the URI path. Defaults to `kubeorch` if not specified.
-
-### Security
-
-| Key | Env Variable | Default | Description |
-|-----|-------------|---------|-------------|
-| `JWT_SECRET` | `JWT_SECRET` | -- | Secret key for JWT token signing (required) |
-| `ENCRYPTION_KEY` | `ENCRYPTION_KEY` | -- | AES-256-GCM key for encrypting cluster credentials (required) |
-| `TOKEN_REFRESH_MAX_AGE_DAYS` | `TOKEN_REFRESH_MAX_AGE_DAYS` | `7` | Max age for token refresh in days |
-
-### URLs
-
-| Key | Env Variable | Default | Description |
-|-----|-------------|---------|-------------|
-| `BASE_URL` | `BASE_URL` | `http://localhost:3000` | Backend external URL (for OAuth callbacks) |
-| `FRONTEND_URL` | `FRONTEND_URL` | `http://localhost:3001` | Frontend URL (for OAuth redirects) |
-
-### Invite System
-
-| Key | Env Variable | Default | Description |
-|-----|-------------|---------|-------------|
-| `INVITE_CODE` | `INVITE_CODE` | -- | Registration invite code |
-| `REGENERATE_INVITE_AFTER_SIGNUP` | `REGENERATE_INVITE_AFTER_SIGNUP` | `true` | Auto-regenerate invite code after each signup |
-
-### Miscellaneous
-
-| Key | Env Variable | Default | Description |
-|-----|-------------|---------|-------------|
-| `TEMPLATES_DIR` | `TEMPLATES_DIR` | `./templates` | Path to K8s resource templates directory |
-| `CLUSTER_LOG_TTL_HOURS` | `CLUSTER_LOG_TTL_HOURS` | `24` | How long to keep cluster connection logs |
-
-### Authentication Configuration
-
-Authentication is configured under the `AUTH` key in `config.yaml`.
-
-#### Built-in Auth
+## Built-in and provider authentication
 
 ```yaml
 AUTH:
   BUILTIN:
-    ENABLED: true               # Enable email/password login
-    SIGNUP_ENABLED: true        # Enable registration form
-    ALLOWED_DOMAINS:            # Restrict signup to specific email domains
-      - "company.com"
+    ENABLED: true
+    SIGNUP_ENABLED: true
+    ALLOWED_DOMAINS: ["your-company.example"]
+  PROVIDERS: []
 ```
 
-#### OAuth/OIDC Providers
+Provider entries use `NAME`, `DISPLAY_NAME`, `TYPE`, `ENABLED`,
+`CLIENT_ID`, `CLIENT_SECRET` and either `ISSUER_URL` for OIDC or explicit
+`AUTHORIZATION_URL`, `TOKEN_URL`, `USERINFO_URL` for OAuth2.
+Store actual secrets outside version control. At least one auth method must be
+enabled. External provider login requires its own live acceptance.
 
-```yaml
-AUTH:
-  PROVIDERS:
-    # OIDC provider (auto-discovers endpoints)
-    - NAME: "authentik"                    # URL-safe slug
-      DISPLAY_NAME: "Authentik SSO"        # Login button label
-      TYPE: "oidc"
-      ENABLED: true
-      CLIENT_ID: "your-client-id"
-      CLIENT_SECRET: "your-client-secret"
-      ISSUER_URL: "https://auth.example.com/application/o/kubeorch/"
-      SCOPES: ["openid", "profile", "email"]
-      ICON: "lock"                         # Lucide icon name
-      ALLOWED_DOMAINS: ["company.com"]     # (Optional) email domain filter
-      CLAIM_MAPPINGS:                      # (Optional) non-standard claim names
-        EMAIL: "email"
-        NAME: "preferred_username"
+## Deliberately unprefixed settings
 
-    # OAuth2 provider (explicit endpoint URLs)
-    - NAME: "github"
-      DISPLAY_NAME: "GitHub"
-      TYPE: "oauth2"
-      ENABLED: true
-      CLIENT_ID: "your-github-client-id"
-      CLIENT_SECRET: "your-github-client-secret"
-      AUTHORIZATION_URL: "https://github.com/login/oauth/authorize"
-      TOKEN_URL: "https://github.com/login/oauth/access_token"
-      USERINFO_URL: "https://api.github.com/user"
-      SCOPES: ["user:email"]
-      ICON: "github"
-```
+The dedicated Agent listener reads `AGENT_TLS_ADDR`,
+`AGENT_TLS_CERT_FILE`, `AGENT_TLS_KEY_FILE`, `AGENT_TLS_CLIENT_CA_FILE`
+directly from the process. See [Agent trust](/guides/cluster-authentication/).
 
-If the `AUTH` section is omitted entirely, only built-in email/password auth is enabled (default behavior).
+Provider egress policies such as `NOTIFICATION_ALLOWED_ORIGINS` are likewise
+feature-specific direct process settings. Allow exact approved destinations;
+never use a customer-provided URL as an operator allowlist decision.
+Native builder settings are prefixed and listed in [build setup](/guides/community-builds/).
 
-At least one authentication method must be enabled -- the server will refuse to start if both built-in auth is disabled and no OAuth providers are configured.
+## UI and Community runtime
 
-## UI Frontend Configuration
+`NEXT_PUBLIC_API_URL` must be the **browser-visible** Core API base, such as
+`http://localhost:3000/v1/api`. The current UI serves runtime configuration at
+`/runtime-config.js`; missing/malformed configuration fails rather than inventing
+a Core address. A Compose service hostname is not a browser hostname.
+CORS must include the exact UI origin, including its custom port.
 
-The UI is configured via environment variables (`.env.local` file for local development).
+UI source scripts: `npm ci`, `npm run dev` (3001),
+`npm run type-check`, `npm run test:run`, `npm run build`,
+`npm run start` (3001). The standalone image listens internally on 3000.
 
-### Environment Variables
+CLI Compose overrides are `KUBEORCH_CORE_IMAGE`, `KUBEORCH_UI_IMAGE`,
+`KUBEORCH_CORE_PORT`, `KUBEORCH_UI_PORT`, `KUBEORCH_MONGO_PORT`.
+They choose candidate images/host ports, not an automatic release promotion.
 
-| Variable | Required | Default | Description |
-|----------|----------|---------|-------------|
-| `NEXT_PUBLIC_API_URL` | Yes | -- | Core backend API URL (e.g., `http://localhost:3000/v1/api`) |
+## Read-only MCP
 
-### Build Configuration
+`KUBEORCH_CORE_URL` selects an HTTPS origin (loopback HTTP for development).
+Exactly one of `KUBEORCH_API_TOKEN_FILE` and `KUBEORCH_API_TOKEN` supplies the
+credential. See [MCP setup](/guides/readonly-assistants/). These variables configure
+the CLI subprocess, not the Core server.
 
-The UI uses:
-- **Next.js 15** with Turbopack for development
-- **Tailwind CSS v4** with PostCSS
-- **Vitest** for testing
-- **ESLint + Prettier** for linting and formatting
-
-### Available Scripts
-
-| Script | Description |
-|--------|-------------|
-| `npm run dev` | Start dev server on port 3001 (with Turbopack) |
-| `npm run build` | Production build |
-| `npm run start` | Start production server on port 3001 |
-| `npm run lint` | Run ESLint |
-| `npm run format` | Format with Prettier |
-| `npm run type-check` | TypeScript type checking |
-| `npm run test` | Run tests with Vitest |
-| `npm run test:coverage` | Run tests with coverage report |
-
-## MongoDB Collections
-
-The following collections are created automatically on startup:
-
-| Collection | Indexes |
-|-----------|---------|
-| `users` | Unique on `email`; sparse compound on `auth_provider` + `provider_user_id` |
-| `workflows` | -- |
-| `workflow_versions` | Unique compound on `workflow_id` + `version`; compound on `workflow_id` + `created_at` |
-| `workflow_runs` | -- |
-| `oauth_states` | TTL index (10 min) on `created_at` |
-| `oauth_codes` | TTL index (30 sec) on `created_at` |
-| `dashboard_stats` | -- |
-
-Additional collections (clusters, resources, registries, plugins, builds, import_sessions) are created by their respective repositories with indexes as needed.
+The current source and its example configuration are authoritative. Record the
+selected revision; public main and default image pins may lag this candidate.

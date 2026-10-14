@@ -1,47 +1,33 @@
 ---
 title: Development Modes
-description: The four Docker Compose-based development modes supported by OrchCLI.
+description: Compose/source responsibilities and consistent browser-visible API configuration.
 ---
 
-OrchCLI automatically selects the correct Docker Compose file based on which repositories are cloned locally. This is the core architectural concept — the operating mode is not a configuration flag but a runtime consequence of what exists on disk.
+The selected CLI source has four modes. Use matching reviewed checkouts/images;
+default version pins are not evidence of the current candidate.
 
-## Production Mode
+| Mode | Init selection | Containers | Native processes |
+| --- | --- | --- | --- |
+| All-image candidate | No source flags | Mongo, Core, UI | None |
+| Full source | Both existing paths | Mongo | Core and UI |
+| UI source | Existing UI path | Mongo, Core | UI |
+| Core source | Existing Core path | Mongo, Core via source/Air, UI | None |
 
-**When:** `orchcli init` (no flags)
-**Compose file:** `docker-compose.prod.yml`
+`--ui-path` and `--core-path` avoid unverified automatic cloning.
+Prepare `npm ci`/`go mod download` before choosing `--skip-deps`.
+Native processes still need matching generated configuration.
 
-All three services run inside Docker using pre-built images from GHCR. This mode requires only Docker on the host and is intended for users who want to run the KubeOrch platform locally without contributing code. No source code is present on the host and no language runtimes are needed.
+All-image/UI-source modes can select `KUBEORCH_CORE_IMAGE`;
+all-image/Core-source modes can select `KUBEORCH_UI_IMAGE`.
+Host ports use `KUBEORCH_CORE_PORT`, `KUBEORCH_UI_PORT`,
+`KUBEORCH_MONGO_PORT`. Review exact generated Compose/native config when selecting
+custom ports; a host override does not magically reconfigure your separate
+native process.
 
-The images used are:
-- `ghcr.io/kubeorch/ui:latest`
-- `ghcr.io/kubeorch/core:latest`
-- MongoDB 8.0 (official image)
+The browser Core URL is `http://localhost:<core-port>/v1/api`;
+Core CORS must include `http://localhost:<ui-port>`. Docker `core` DNS works
+inside containers only. UI runtime configuration must report the host address.
 
-![Production Mode Architecture](../../../../assets/images/architecture/cli/production-mode.png)
-
-## Full Development Mode
-
-**When:** `orchcli init --fork-ui --fork-core`
-**Compose file:** `docker-compose.dev.yml` (MongoDB only)
-
-Only MongoDB runs in Docker. The UI development server and the Core API process both run directly on the host machine. This mode is intended for contributors who are actively working on both the frontend and backend simultaneously. Both Node.js and Go must be installed on the host. Hot reload works natively since both processes run as standard host processes with their own file watchers.
-
-![Full Development Mode Architecture](../../../../assets/images/architecture/cli/full-dev-mode.png)
-
-## Frontend-Only Development
-
-**When:** `orchcli init --fork-ui`
-**Compose file:** `docker-compose.hybrid-ui.yml` (MongoDB + Core in Docker)
-
-The UI development server runs on the host while Core and MongoDB run inside Docker. This mode is designed for frontend contributors who need to iterate on the UI but do not need to modify or understand the Go backend. Go does not need to be installed. The Core container serves a stable API endpoint that the host-side Vite or Next.js dev server can proxy to.
-
-![Frontend-Only Development Mode](../../../../assets/images/architecture/cli/frontend-dev-mode.png)
-
-## Backend-Only Development
-
-**When:** `orchcli init --fork-core`
-**Compose file:** `docker-compose.hybrid-core.yml` (all Docker, Core with mounted code)
-
-All services run in Docker, but the Core source code directory is volume-mounted into the Core container. Inside the container, [Air](https://github.com/air-verse/air) watches for file changes and automatically recompiles and restarts the Go process. This gives hot reload behavior without requiring Go to be installed on the host. Backend contributors can edit `.go` files in their IDE and see changes take effect in the container automatically. The UI is served from the GHCR image.
-
-![Backend-Only Development Mode](../../../../assets/images/architecture/cli/backend-dev-mode.png)
+Production UI image runtime, password login and restart persistence require real
+acceptance. A passing Compose render or source unit test alone cannot prove them.
+Follow the [quickstart](/guides/quickstart/) and retain database volumes on normal stop.

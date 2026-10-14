@@ -1,116 +1,72 @@
 ---
-title: Workflow Lifecycle
-description: Understanding the complete lifecycle of a KubeOrch workflow from creation to deployment and monitoring.
+title: Application and Workflow Lifecycle
+description: Saved definitions, scoped history and immutable review without implicit execution.
 ---
 
-A workflow in KubeOrch represents a complete Kubernetes application topology -- the set of resources, their configurations, and the connections between them.
+Saved desired state, observed evidence and proposed changes have separate identities.
 
-## Workflow States
+## Application definitions
 
-![Workflow State Machine](../../../assets/images/guides/workflow-lifecycle/state-machine.png)
+Create a workspace, then an environment and application through the UI or scoped API:
 
-- **Draft** -- Initial state. Workflow is being designed on the canvas.
-- **Published** -- Workflow is finalized and ready for deployment.
-- **Archived** -- Workflow is no longer active but preserved for reference.
-
-## Step-by-Step Lifecycle
-
-### 1. Create
-
-A new workflow requires a **name** and a **target cluster**. The cluster determines where resources will be deployed.
-
-```
-POST /v1/api/workflows
-{
-  "name": "My Web App",
-  "cluster_id": "production-cluster"
-}
+```text
+POST /v1/api/workspaces
+POST /v1/api/workspaces/{workspaceId}/environments
+POST /v1/api/workspaces/{workspaceId}/applications
+GET /v1/api/workspaces/{workspaceId}/applications/{applicationId}
+GET /v1/api/workspaces/{workspaceId}/applications/{applicationId}/manifests
 ```
 
-### 2. Design (Canvas)
+Creates require an `Idempotency-Key`. An application starts as `draft` and keeps
+an authorization revision. Definitions reject inline credential/Secret values;
+store references instead. Manifest export stamps canonical workspace/environment/
+application/component labels. Exporting performs no Kubernetes write.
 
-On the visual canvas, users:
+Environment names are unique within a workspace after normalization. Application
+archive is non-destructive; list requests omit archived records unless selected.
+[API conventions](/reference/rest-api/) describe cursor and error contracts.
 
-- **Add nodes** from the Command Palette (Cmd+K) or by dragging from the sidebar
-- **Configure nodes** by clicking them to open the settings panel
-- **Connect nodes** by drawing edges between ports (e.g., Service → Deployment, Ingress → Service)
-- **Auto-save** -- changes are debounced and saved automatically
+## Context and observed evidence
 
-### 3. Save
+Connect an authorized [Observe source](/guides/cluster-authentication/).
+Application context joins canonical labels and current namespace grants, not
+resource names guessed from desired state. Missing labels, stale sources and
+missing observations remain explicit. Explain/Diagnose reads current redacted
+evidence; see [assistant boundaries](/guides/readonly-assistants/).
 
-Saving persists the current canvas state (nodes + edges) to the database without creating a version snapshot:
+## Workspace workflows
 
-```
-POST /v1/api/workflows/:id/save
-{
-  "nodes": [...],
-  "edges": [...]
-}
-```
+The canvas also retains workspace workflow definitions at:
 
-### 4. Run (Deploy)
-
-Running a workflow:
-
-1. **Creates a version snapshot** -- captures current nodes/edges as a numbered version
-2. **Executes the workflow** -- processes each node and applies resources to Kubernetes
-3. **Starts watchers** -- monitors deployed resources for status changes
-4. **Streams status** -- sends real-time updates via SSE
-
-```
-POST /v1/api/workflows/:id/run
-{
-  "trigger_data": {}
-}
+```text
+GET /v1/api/workspaces/{workspaceId}/workflows
+POST /v1/api/workspaces/{workspaceId}/workflows
+GET /v1/api/workspaces/{workspaceId}/workflows/{id}/versions
+POST /v1/api/workspaces/{workspaceId}/workflows/{id}/versions/{version}/restore
 ```
 
-The response includes a `run_id` for tracking the execution.
+These operations currently require interactive sessions; API tokens cannot
+attribute a workflow environment. Viewers can read, while writers can manage
+definitions and versions under current policy. Saving/publishing/cloning/restoring
+definitions does not deploy. Concurrent stale writes return a conflict.
 
-### 5. Monitor
+Scoped run, runtime stream, diagnostics and fix routes return
+`workspace_cluster_migration_required`. A published definition is not a deployed
+workload. Version history is bounded; reload on conflict and retain backups.
 
-During and after deployment, users can:
+Explicit legacy migration requires the original owner and an owner/admin
+membership in the target workspace. Finish existing runs and close streams first.
+The migration moves owned definitions/history and clears the live legacy cluster
+link; it does not delete cluster resources. Automatic reassignment and removal of
+a live operation lease are unsupported.
 
-- **Watch node status** on the canvas (green = healthy, yellow = partial, red = error)
-- **Stream pod logs** in the mini-logs panel or resource detail page
-- **Open a terminal** into running containers via the WebSocket terminal
-- **View diagnostics** for failing nodes with suggested auto-fixes
+## Build and Plan handoff
 
-### 6. Version & Iterate
+A confined Community build can create an immutable Artifact, desired revision,
+Release and proposed Plan. It leaves the live Application and legacy Workflow
+unchanged. A Plan may progress from `proposed` to `approval-requested` to
+`approved` or `rejected`; the creator cannot approve their own proposal.
+Approval is a persisted review decision, not a deployment command.
 
-Every run creates an automatic version. Users can also create manual versions with tags and descriptions.
-
-Key version operations:
-- **List versions** -- paginated history of all versions
-- **Compare versions** -- side-by-side diff showing added, removed, and modified nodes/edges
-- **Restore version** -- roll back to a previous version (creates a new version from old state)
-
-## Edge Semantics
-
-Edges (connections between nodes) carry semantic meaning:
-
-| Source Node | Target Node | Edge Meaning |
-|------------|------------|--------------|
-| Service | Deployment | Service routes traffic to this Deployment's pods |
-| Ingress | Service | Ingress path forwards to this Service |
-| HPA | Deployment/StatefulSet | HPA scales this workload |
-| ConfigMap | Deployment/StatefulSet | ConfigMap is volume-mounted into containers |
-| Secret | Deployment/StatefulSet | Secret is volume-mounted into containers |
-| PVC | Deployment/StatefulSet | PVC is volume-mounted for persistent storage |
-| NetworkPolicy | Any workload | Policy applies to this workload's pods |
-
-When an edge is drawn, the UI automatically updates the linked fields in the node data (e.g., `_linkedDeployment`, `_linkedConfigMaps`).
-
-## Run Execution Details
-
-A workflow run tracks:
-
-| Field | Description |
-|-------|-------------|
-| `status` | `running`, `completed`, `failed`, `cancelled` |
-| `version` | Which version was deployed |
-| `started_at` | When execution began |
-| `completed_at` | When execution finished |
-| `duration` | Total execution time in milliseconds |
-| `node_states` | Per-node execution state and status |
-| `logs` | Execution log messages |
-| `triggered_by` | `manual`, `schedule`, or `webhook` |
+See [Community builds](/guides/community-builds/) and the
+[data models](/reference/data-models/).

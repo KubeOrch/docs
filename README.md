@@ -1,41 +1,41 @@
 # KubeOrch Docs
 
-[![Apache 2.0 License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![CNCF Aspiring](https://img.shields.io/badge/CNCF-Aspiring-blue.svg)](https://www.cncf.io/projects/)
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+Documentation for KubeOrch's Stage 1 workspace, outbound Observe, application definition and review workflows. Source changes do not imply that installers, images or releases have been published.
 
-Documentation site for the [KubeOrch](https://github.com/KubeOrch) platform — a visual drag-and-drop tool for designing and deploying Kubernetes workflows.
+The canonical site address is [docs.kubeorch.dev](https://docs.kubeorch.dev). Local acceptance does not verify the deployed site's contents.
 
-**Live site:** [docs.kubeorch.dev](https://docs.kubeorch.dev)
+## Development
 
-## What's Inside
+Requires Node.js 22.19+ and npm 9.6.5+.
 
-- **Getting Started** — Introduction and quickstart guide
-- **Architecture** — Ecosystem overview, core backend, UI frontend, CLI, and data flow
-- **Guides** — Cluster authentication, workflow lifecycle, importing projects
-- **API Reference** — REST API, data models, and configuration
-
-## Related Repositories
-
-| Repository | Description |
-|-----------|-------------|
-| [core](https://github.com/KubeOrch/core) | Go backend — REST API, K8s integration, workflow execution |
-| [ui](https://github.com/KubeOrch/ui) | Next.js frontend — visual canvas, dashboard, real-time streaming |
-| [cli](https://github.com/KubeOrch/cli) | Developer CLI — local environment orchestration via Docker Compose |
-
-## Local Development
-
-```bash
-npm install
-npm run dev
+```sh
+npm ci
+npm run build
+npm run preview -- --host 127.0.0.1
 ```
 
-Opens at `http://localhost:4321/`.
+For editing, use `npm run dev`. Keep development and preview servers on loopback.
 
-## Contributing
+## Verification
 
-See the [contributing guide](https://github.com/KubeOrch/.github/blob/main/CONTRIBUTING.md).
+```sh
+npm audit
+npm run check:site
+npm run check:contracts -- --core ../core --cli ../cli --ui ../ui --agent ../Agent
+```
 
-## License
+Contract verification requires matching source checkouts; pass absolute paths for isolated worktrees. It checks documented routes against Core OpenAPI, actual built CLI help, configuration source and frontend scripts.
 
-[Apache 2.0](LICENSE)
+[The local API example](examples/README.md) creates only saved metadata and reads redacted context using an explicitly selected loopback Core and private test credential. It never deploys or runs builds.
+
+## Related sources
+
+| Repository | Responsibility |
+| --- | --- |
+| [Core](https://github.com/KubeOrch/core) | Scoped API, authorization, evidence and immutable handoff |
+| [UI](https://github.com/KubeOrch/ui) | Workspace canvas and read-only evidence |
+| [CLI](https://github.com/KubeOrch/cli) | Community orchestration and read-only stdio MCP |
+| [Agent](https://github.com/KubeOrch/agent) | Outbound mTLS Observe and Helm chart |
+| [skill](https://github.com/KubeOrch/skill) | Versioned read-only assistant skill source |
+
+[Apache-2.0](LICENSE).
