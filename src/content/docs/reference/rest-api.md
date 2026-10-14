@@ -1,328 +1,100 @@
 ---
 title: REST API Reference
-description: Complete API endpoint reference for the KubeOrch Core backend.
+description: Scoped Stage 1 routes, authorization and safe request conventions.
 ---
 
-All API endpoints are under the `/v1` prefix. Protected endpoints require a valid JWT token in the `Authorization: Bearer <token>` header.
+Core's public API prefix is `/v1/api`. The matching
+[Core OpenAPI source](https://github.com/KubeOrch/core/blob/main/docs/openapi.yaml)
+is authoritative; paths in that file start with `/api` under the `/v1` server.
+Public main may lag a local candidate, so use the selected source revision.
+The running source exposes the specification at `/v1/api-docs` when packaged.
 
-## Common Patterns
+## Authentication and boundaries
 
-### Authentication Header
+Use `Authorization: Bearer <credential>`. Password login returns a session JWT.
+Scoped API tokens require explicit grants and current active workspace membership.
+Session-only endpoints reject API tokens even if a token contains similar scopes.
 
-All protected endpoints require:
-```
-Authorization: Bearer <jwt-token>
-```
+The canonical workspace comes from the route, never a body/header/query override.
+Environment/namespace grants intersect token grants. Membership removal, revocation
+and narrowing apply on later requests. Restricted callers are denied aggregates
+and immutable evidence that cannot prove complete namespace attribution.
 
-### Error Response Format
+## Conventions
 
-All errors follow this structure:
-```json
-{
-  "error": "Human-readable error message"
-}
-```
+New scoped responses use lowerCamelCase properties, opaque IDs, UTC RFC3339
+timestamps and `Cache-Control: no-store`. Lists use endpoint-specific opaque
+`cursor`/`limit`, returning `items` and `pageInfo`; do not apply legacy
+page-number parameters to every route.
 
-### Common HTTP Status Codes
+Creates and replay-sensitive mutations require `Idempotency-Key`. Retry the same
+normalized payload with the same key; changing input returns 409. Revision-bearing
+mutations use their documented numeric `If-Match` or body `expectedRevision`.
+After 409, reload and review rather than silently overwriting a concurrent change.
 
-| Code | Meaning |
-|------|---------|
-| `200` | Success |
-| `201` | Created |
-| `400` | Bad request (invalid input, missing fields) |
-| `401` | Unauthorized (missing or invalid token) |
-| `403` | Forbidden (insufficient permissions) |
-| `404` | Resource not found |
-| `409` | Conflict (duplicate resource) |
-| `500` | Internal server error |
+New routes return `application/problem+json` with stable `code` and a safe
+`X-Request-Id`. Legacy auth errors may retain `{"error":"..."}`.
+Common statuses: 400 malformed input, 401 missing/invalid credential, 403 forbidden,
+404 missing/inaccessible identity, 409 stale/replay conflict, 413 body limit,
+503 unavailable evidence/audit/provider. Cross-workspace misses do not enumerate data.
 
-### Pagination
+## Authentication routes
 
-List endpoints support pagination via query parameters:
-```
-GET /v1/api/workflows?page=1&limit=20&sort=created_at&order=desc
-```
+| Method | Path |
+| --- | --- |
+| POST | `/v1/api/auth/register` |
+| POST | `/v1/api/auth/login` |
+| POST | `/v1/api/auth/refresh` |
+| GET | `/v1/api/auth/methods` |
 
-| Parameter | Default | Description |
-|-----------|---------|-------------|
-| `page` | `1` | Page number |
-| `limit` | `20` | Items per page |
-| `sort` | `created_at` | Sort field |
-| `order` | `desc` | Sort order (`asc` or `desc`) |
-| `search` | — | Search query string |
+Registration accepts `email`, `password`, `name` and `inviteCode` for later
+users. The first account on an empty DB becomes instance admin. Bootstrap can
+regenerate an ignored invite code; do not expose the first-registration endpoint
+before your intended admin owns the local instance.
 
-## Authentication
+For executable private-credential examples, use `examples/local-metadata.py`
+in this docs checkout, described in [quickstart](/guides/quickstart/).
+It prints no JWT, password or customer response body.
 
-### Public Endpoints
+## Core resource routes
 
-| Method | Path | Description |
-|--------|------|-------------|
-| `POST` | `/v1/api/auth/register` | Register a new user |
-| `POST` | `/v1/api/auth/login` | Login with email/password |
-| `POST` | `/v1/api/auth/refresh` | Refresh an expired JWT token |
-| `GET` | `/v1/api/auth/methods` | Get available auth methods |
-| `GET` | `/v1/api/auth/oauth/:provider/authorize` | Start OAuth flow for a provider |
-| `GET` | `/v1/api/auth/oauth/:provider/callback` | OAuth callback handler |
-| `POST` | `/v1/api/auth/oauth/exchange` | Exchange OAuth code for JWT |
+| Method | Path | Behavior |
+| --- | --- | --- |
+| POST | `/v1/api/workspaces` | Session-only workspace/owner bootstrap |
+| GET | `/v1/api/workspaces` | Session-only discovery |
+| GET | `/v1/api/workspaces/{workspaceId}` | Authorized workspace |
+| GET | `/v1/api/workspaces/{workspaceId}/members` | Memberships |
+| PATCH | `/v1/api/workspaces/{workspaceId}/members/{memberId}/access-scope` | Owner/admin session grant CAS |
+| GET | `/v1/api/workspaces/{workspaceId}/environments` | Authorized cursor list |
+| POST | `/v1/api/workspaces/{workspaceId}/environments` | Saved environment |
+| GET | `/v1/api/workspaces/{workspaceId}/applications` | Authorized cursor list |
+| POST | `/v1/api/workspaces/{workspaceId}/applications` | Draft saved definition |
+| GET | `/v1/api/workspaces/{workspaceId}/applications/{applicationId}` | Current authorized definition |
+| GET | `/v1/api/workspaces/{workspaceId}/applications/{applicationId}/manifests` | Labeled export; no apply |
+| GET | `/v1/api/workspaces/{workspaceId}/applications/{applicationId}/context` | Audited positive context |
+| GET | `/v1/api/workspaces/{workspaceId}/applications/{applicationId}/explain` | Deterministic evidence |
+| GET | `/v1/api/workspaces/{workspaceId}/applications/{applicationId}/diagnose` | Supported current failure facts |
+| GET | `/v1/api/workspaces/{workspaceId}/clusters` | Scoped Observe registrations |
+| GET | `/v1/api/workspaces/{workspaceId}/clusters/{clusterId}/resources` | Redacted inventory |
+| POST | `/v1/api/workspaces/{workspaceId}/agent-registrations` | Owner/admin enrollment creation |
+| GET | `/v1/api/workspaces/{workspaceId}/api-tokens` | Session token metadata |
+| GET | `/v1/api/workspaces/{workspaceId}/audit-events` | Owner/admin audit |
+| GET | `/v1/api/workspaces/{workspaceId}/integrations` | Integration metadata |
+| GET | `/v1/api/workspaces/{workspaceId}/applications/{applicationId}/costs` | Authorized observed costs |
+| POST | `/v1/api/workspaces/{workspaceId}/artifacts` | Immutable evidence registration |
+| POST | `/v1/api/workspaces/{workspaceId}/applications/{applicationId}/releases` | Immutable binding |
+| POST | `/v1/api/workspaces/{workspaceId}/plans` | Proposed change; no apply |
 
-### Request/Response Examples
+This is a navigation index, not an exhaustive copied schema. See dedicated
+[Agent](/guides/cluster-authentication/), [build](/guides/community-builds/) and
+[assistant](/guides/readonly-assistants/) contracts. All operations enforce their
+own closed role/scope catalog.
 
-**Register:**
-```bash
-curl -X POST http://localhost:8080/v1/api/auth/register \
-  -H "Content-Type: application/json" \
-  -d '{"email": "user@example.com", "password": "password123", "name": "John Doe"}'
-```
-```json
-// 201 Created
-{
-  "token": "eyJhbGciOiJIUzI1NiIs...",
-  "user": {
-    "id": "65f1a2b3c4d5e6f7a8b9c0d1",
-    "name": "John Doe",
-    "email": "user@example.com",
-    "role": "user"
-  }
-}
-```
+## Runtime capability and legacy routes
 
-**Login:**
-```bash
-curl -X POST http://localhost:8080/v1/api/auth/login \
-  -H "Content-Type: application/json" \
-  -d '{"email": "user@example.com", "password": "password123"}'
-```
-```json
-// 200 OK
-{
-  "token": "eyJhbGciOiJIUzI1NiIs...",
-  "user": { "id": "...", "name": "John Doe", "email": "user@example.com", "role": "user" }
-}
-```
-
-**Error (invalid credentials):**
-```json
-// 401 Unauthorized
-{ "error": "Invalid email or password" }
-```
-
-## User Profile
-
-| Method | Path | Description |
-|--------|------|-------------|
-| `GET` | `/v1/api/profile` | Get current user profile |
-| `PUT` | `/v1/api/profile` | Update user profile |
-
-## Workflows
-
-| Method | Path | Description |
-|--------|------|-------------|
-| `POST` | `/v1/api/workflows` | Create a new workflow |
-| `GET` | `/v1/api/workflows` | List all workflows for the user |
-| `GET` | `/v1/api/workflows/:id` | Get a specific workflow |
-| `PUT` | `/v1/api/workflows/:id` | Update workflow metadata |
-| `DELETE` | `/v1/api/workflows/:id` | Delete a workflow |
-| `POST` | `/v1/api/workflows/:id/clone` | Clone a workflow |
-| `PUT` | `/v1/api/workflows/:id/status` | Update workflow status (draft/published/archived) |
-| `POST` | `/v1/api/workflows/:id/save` | Save nodes and edges without versioning |
-| `POST` | `/v1/api/workflows/:id/run` | Execute the workflow (creates version + deploys) |
-| `GET` | `/v1/api/workflows/:id/runs` | Get workflow execution history |
-| `GET` | `/v1/api/workflows/:id/status/stream` | SSE stream for workflow execution status |
-
-**Create a workflow:**
-```bash
-curl -X POST http://localhost:8080/v1/api/workflows \
-  -H "Authorization: Bearer <token>" \
-  -H "Content-Type: application/json" \
-  -d '{"name": "My App", "description": "Web application stack"}'
-```
-```json
-// 201 Created
-{
-  "id": "65f1a2b3c4d5e6f7a8b9c0d1",
-  "name": "My App",
-  "description": "Web application stack",
-  "status": "draft",
-  "nodes": [],
-  "edges": [],
-  "created_at": "2026-03-24T10:00:00Z",
-  "updated_at": "2026-03-24T10:00:00Z"
-}
-```
-
-**Run a workflow:**
-```bash
-curl -X POST http://localhost:8080/v1/api/workflows/<id>/run \
-  -H "Authorization: Bearer <token>" \
-  -H "Content-Type: application/json" \
-  -d '{"cluster": "my-cluster", "namespace": "default"}'
-```
-```json
-// 200 OK
-{
-  "run_id": "run_abc123",
-  "status": "deploying",
-  "version": 1
-}
-```
-
-### Workflow Node Diagnostics
-
-| Method | Path | Description |
-|--------|------|-------------|
-| `GET` | `/v1/api/workflows/:id/nodes/:nodeId/diagnostics` | Get diagnostics for a node |
-| `GET` | `/v1/api/workflows/:id/nodes/:nodeId/fix-template/:fixType` | Get auto-fix template |
-| `POST` | `/v1/api/workflows/:id/nodes/:nodeId/fix` | Apply auto-fix to a node |
-
-### Workflow Versions
-
-| Method | Path | Description |
-|--------|------|-------------|
-| `GET` | `/v1/api/workflows/:id/versions` | List versions (paginated) |
-| `GET` | `/v1/api/workflows/:id/versions/:version` | Get a specific version |
-| `POST` | `/v1/api/workflows/:id/versions` | Create a manual version |
-| `PUT` | `/v1/api/workflows/:id/versions/:version` | Update version metadata |
-| `POST` | `/v1/api/workflows/:id/versions/:version/restore` | Restore a previous version |
-| `GET` | `/v1/api/workflows/:id/versions/compare?v1=X&v2=Y` | Compare two versions |
-
-## Clusters
-
-| Method | Path | Description |
-|--------|------|-------------|
-| `POST` | `/v1/api/clusters` | Add a new cluster |
-| `GET` | `/v1/api/clusters` | List all clusters |
-| `GET` | `/v1/api/clusters/default` | Get the default cluster |
-| `GET` | `/v1/api/clusters/:name` | Get a specific cluster |
-| `PUT` | `/v1/api/clusters/:name` | Update a cluster |
-| `DELETE` | `/v1/api/clusters/:name` | Remove a cluster |
-| `PUT` | `/v1/api/clusters/:name/default` | Set as default cluster |
-| `POST` | `/v1/api/clusters/:name/test` | Test cluster connection |
-| `POST` | `/v1/api/clusters/:name/refresh` | Refresh cluster metadata |
-| `GET` | `/v1/api/clusters/:name/status` | Get cluster status |
-| `GET` | `/v1/api/clusters/:name/metrics` | Get cluster resource metrics |
-| `GET` | `/v1/api/clusters/:name/logs` | Get cluster connection logs |
-| `PUT` | `/v1/api/clusters/:name/credentials` | Update cluster credentials |
-| `POST` | `/v1/api/clusters/:name/share` | Share cluster with another user |
-
-**Add a cluster:**
-```bash
-curl -X POST http://localhost:8080/v1/api/clusters \
-  -H "Authorization: Bearer <token>" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "name": "production",
-    "server": "https://k8s-api.example.com:6443",
-    "auth_type": "bearer_token",
-    "token": "eyJhbGciOi..."
-  }'
-```
-```json
-// 201 Created
-{
-  "name": "production",
-  "server": "https://k8s-api.example.com:6443",
-  "status": "connected",
-  "version": "v1.28.0"
-}
-```
-
-**Test cluster connection:**
-```bash
-curl -X POST http://localhost:8080/v1/api/clusters/production/test \
-  -H "Authorization: Bearer <token>"
-```
-```json
-// 200 OK
-{ "status": "healthy", "version": "v1.28.0", "nodes": 3 }
-```
-
-## Resources
-
-| Method | Path | Description |
-|--------|------|-------------|
-| `GET` | `/v1/api/resources` | List tracked Kubernetes resources |
-| `POST` | `/v1/api/resources/sync` | Sync resources from Kubernetes |
-| `GET` | `/v1/api/resources/:id` | Get a specific resource |
-| `PATCH` | `/v1/api/resources/:id` | Update resource user fields |
-| `GET` | `/v1/api/resources/:id/stream` | SSE stream for resource status |
-| `GET` | `/v1/api/resources/:id/logs/stream` | SSE stream for pod logs |
-| `GET` | `/v1/api/resources/:id/exec/terminal` | WebSocket terminal session |
-| `GET` | `/v1/api/resources/:id/pods` | Get pods for a deployment |
-
-## Builds
-
-| Method | Path | Description |
-|--------|------|-------------|
-| `POST` | `/v1/api/builds/start` | Start a container image build |
-| `GET` | `/v1/api/builds` | List builds for current user |
-| `GET` | `/v1/api/builds/:id` | Get build details |
-| `GET` | `/v1/api/builds/:id/stream` | SSE stream for build logs |
-| `POST` | `/v1/api/builds/:id/cancel` | Cancel an in-progress build |
-
-## Import
-
-| Method | Path | Description |
-|--------|------|-------------|
-| `POST` | `/v1/api/import/analyze` | Analyze an import source |
-| `POST` | `/v1/api/import/upload` | Upload a Docker Compose file |
-| `POST` | `/v1/api/import/apply` | Apply import to existing workflow |
-| `POST` | `/v1/api/import/create-workflow` | Create new workflow from import |
-| `GET` | `/v1/api/import/:id` | Get import session status |
-| `GET` | `/v1/api/import/:id/stream` | SSE stream for import progress |
-
-## Templates
-
-| Method | Path | Description |
-|--------|------|-------------|
-| `GET` | `/v1/api/templates` | Get available resource templates |
-
-## Plugins
-
-| Method | Path | Description |
-|--------|------|-------------|
-| `GET` | `/v1/api/plugins` | List all plugins |
-| `GET` | `/v1/api/plugins/enabled` | Get enabled plugins |
-| `GET` | `/v1/api/plugins/categories` | Get plugin categories |
-| `GET` | `/v1/api/plugins/:id` | Get plugin details |
-| `POST` | `/v1/api/plugins/:id/enable` | Enable a plugin |
-| `POST` | `/v1/api/plugins/:id/disable` | Disable a plugin |
-
-## Registries
-
-| Method | Path | Description |
-|--------|------|-------------|
-| `GET` | `/v1/api/registries` | List container registries |
-| `GET` | `/v1/api/registries/lookup?image=...` | Find registry for an image |
-| `GET` | `/v1/api/registries/:id` | Get registry details |
-
-### Admin-Only Registry Endpoints
-
-| Method | Path | Description |
-|--------|------|-------------|
-| `POST` | `/v1/api/admin/registries` | Create a registry |
-| `PUT` | `/v1/api/admin/registries/:id` | Update a registry |
-| `DELETE` | `/v1/api/admin/registries/:id` | Delete a registry |
-| `POST` | `/v1/api/admin/registries/:id/test` | Test registry connection |
-| `PUT` | `/v1/api/admin/registries/:id/default` | Set default registry |
-
-## Dashboard
-
-| Method | Path | Description |
-|--------|------|-------------|
-| `GET` | `/v1/api/dashboard/recent-workflows` | Get recent workflows |
-| `GET` | `/v1/api/dashboard/stats` | Get dashboard statistics |
-
-## Search
-
-| Method | Path | Description |
-|--------|------|-------------|
-| `GET` | `/v1/api/search?q=...` | Global search across entities |
-
-## Settings (Admin)
-
-| Method | Path | Description |
-|--------|------|-------------|
-| `GET` | `/v1/api/settings/invite-code` | Get current invite code |
-| `POST` | `/v1/api/settings/generate-invite-code` | Generate new invite code |
-| `GET` | `/v1/api/settings/regenerate-setting` | Get auto-regenerate setting |
-| `PUT` | `/v1/api/settings/regenerate-setting` | Update auto-regenerate setting |
+`GET /v1/api/runtime-capabilities` requires an authenticated interactive session
+(the legacy auth middleware rejects scoped API tokens) and reports deployment mode and
+unavailable surfaces. Hosted closes legacy direct infrastructure families.
+Community is not permission to use legacy global resources as scoped objects.
+Scoped workflow run/live routes remain unavailable; legacy build execution is
+retired. A path appearing in old code is not evidence of hosted support.

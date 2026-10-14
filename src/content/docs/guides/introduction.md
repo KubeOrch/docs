@@ -1,49 +1,46 @@
 ---
 title: Introduction
-description: What is KubeOrch and why it exists.
+description: Stage 1 capabilities, execution boundaries and release status.
 ---
 
-KubeOrch is a visual Kubernetes orchestration platform that transforms the complexity of Kubernetes manifests into an intuitive drag-and-drop experience. Instead of writing hundreds of lines of YAML, users design their infrastructure visually on a canvas, connect components, and deploy with a single click.
+KubeOrch separates saved application intent from observed Kubernetes evidence and
+reviewed change proposals. The Stage 1 source candidate supports designing
+definitions and inspecting scoped evidence. Hosted deployment acceptance remains open.
 
-## The Problem
+## Current source capabilities
 
-Kubernetes is powerful but complex. Even deploying a simple web application requires writing multiple YAML manifests for Deployments, Services, Ingress, ConfigMaps, and more. This creates a steep learning curve and slows down development teams.
+- Workspaces, roles, environments and application definitions with current
+  membership and environment/namespace authorization.
+- Canonically labeled manifest export and a component canvas.
+- An outbound-only mTLS Agent with namespace/resource-bounded Kubernetes Observe.
+- Redacted inventory and audited context. Explain/Diagnose reports
+  `deterministic-evidence`; a model provider is not configured.
+- Twelve read-only stdio MCP tools and versioned assistant skill source.
+- Registry credential references and operator-enabled native Community builds
+  producing immutable review records.
+- Proposed Plans, approval requests and decisions. Approval does not apply changes.
+- Encrypted notification channel management and explicit test delivery.
+  Automatic workspace alerts remain unavailable.
 
-## The Solution
+## Separate gates
 
-KubeOrch provides:
+A draft, exported YAML, completed build or approved Plan does not prove that
+resources exist in Kubernetes. Approved deployment execution, hosted builds,
+Agent logs/exec tools, signed public releases, production CA provisioning, live
+OpenCost reconciliation, hosted restore and partner onboarding need their own evidence.
 
-- **Visual Workflow Canvas** -- Drag Kubernetes resources onto a canvas and connect them visually
-- **Smart Defaults** -- Every resource comes pre-configured with production-ready defaults
-- **Auto-Wiring** -- Services automatically discover and link to their dependencies
-- **One-Click Deploy** -- Transform your visual design into running Kubernetes resources instantly
-- **Real-Time Feedback** -- Stream logs and resource status live from your clusters
-- **Version Control** -- Track every change with built-in workflow versioning and diff comparison
-- **Import Support** -- Import existing Docker Compose files or Git repositories and convert them to visual workflows
+Legacy direct-cluster/workflow code remains in Community mode. It does not confer
+workspace ownership or authorize hosted use. Scoped workflows currently support
+definitions and history; their execution routes remain unavailable.
 
-## Ecosystem Components
+| Component | Responsibility |
+| --- | --- |
+| Core | Go/Gin/Mongo API, tenancy, evidence and immutable handoff |
+| UI | Next.js 16, React Flow and Zustand; scoped read workflows |
+| Agent | Go/client-go outbound mTLS Observe and namespaced RBAC |
+| orchcli | Go 1.25+ Community orchestration and read-only MCP |
+| Skill | Apache-2.0 read-only skill source version 0.1.0 |
+| Docs | Static Astro/Starlight site |
 
-| Repository | Tech Stack | Purpose |
-|-----------|------------|---------|
-| **core** | Go, Gin, MongoDB, client-go | Backend API server handling workflow execution, K8s management, and real-time streaming |
-| **ui** | Next.js 15, React Flow, Zustand, Tailwind | Visual frontend with drag-and-drop canvas and dashboard |
-| **cli** | Go, Cobra, Docker Compose | Developer CLI (`orchcli`) for environment setup, service orchestration, and local development |
-| **docs** | Astro, Starlight | This documentation site |
-
-## Supported Kubernetes Resources
-
-KubeOrch supports creating and managing these Kubernetes resource types through its visual canvas:
-
-- **Deployment** -- Stateless workloads with configurable replicas, images, ports, and resources
-- **StatefulSet** -- Stateful workloads with stable network identities and persistent storage
-- **Service** -- ClusterIP, NodePort, and LoadBalancer service types
-- **Ingress** -- HTTP routing with multi-path support and TLS
-- **ConfigMap** -- Non-sensitive configuration data
-- **Secret** -- Sensitive data (keys-only stored in DB, values pass-through to K8s)
-- **PersistentVolumeClaim** -- Storage requests for stateful workloads
-- **Job** -- Run-to-completion tasks
-- **CronJob** -- Scheduled recurring tasks
-- **DaemonSet** -- One pod per node workloads
-- **HPA** -- Horizontal Pod Autoscaler for automatic scaling
-- **NetworkPolicy** -- Network traffic control rules
-- **Plugin (CRD)** -- Extensible Custom Resource Definition support
+Use the [quickstart](/guides/quickstart/) for matching sources.
+[Release status](/reference/changelog/) distinguishes capabilities from published artifacts.

@@ -68,6 +68,8 @@ export default defineConfig({
                 label: 'Guides',
                 items: [
                     { label: 'Cluster Authentication', slug: 'guides/cluster-authentication' },
+                    { label: 'Read-only Assistants', slug: 'guides/readonly-assistants' },
+                    { label: 'Community Builds', slug: 'guides/community-builds' },
                     { label: 'Workflow Lifecycle', slug: 'guides/workflow-lifecycle' },
                     { label: 'Importing Projects', slug: 'guides/importing-projects' },
                     { label: 'Production Deployment', slug: 'guides/production-deployment' },

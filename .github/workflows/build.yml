@@ -4,11 +4,22 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - name: Install, build, and upload your site
-        uses: withastro/action@v5
+        uses: withastro/action@15aa0a5a1e067940253e3b259413ab2ae882a740 # v5
+        with:
+          node-version: '22.19.0'
+          package-manager: 'npm@11.6.2'
+      - name: Audit dependency graph
+        run: npm audit
+      - name: Validate generated local links
+        run: npm run check:site
