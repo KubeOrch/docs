@@ -22,6 +22,8 @@ definitions and inspecting scoped evidence. Hosted deployment acceptance remains
 - Encrypted notification channel management and explicit test delivery.
 - Workspace Observe alert rules and failure history, with optional encrypted
   channel delivery. See [Workspace Observe Alerts](/guides/workspace-alerts/).
+- A personal workspace inbox with explicit Observe-rule follows and durable
+  own read state. See [Personal Workspace Inbox](/guides/workspace-inbox/).
 
 ## Separate gates
 

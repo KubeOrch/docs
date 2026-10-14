@@ -80,6 +80,8 @@ It prints no JWT, password or customer response body.
 | GET | `/v1/api/workspaces/{workspaceId}/alerts/rules` | Session-only scoped Observe rules |
 | POST | `/v1/api/workspaces/{workspaceId}/alerts/rules` | Unrestricted owner/admin rule creation |
 | GET | `/v1/api/workspaces/{workspaceId}/alerts/events` | Session-only authorized failure occurrences |
+| GET | `/v1/api/workspaces/{workspaceId}/inbox/items` | Session-only current personal snapshot/counts |
+| GET | `/v1/api/workspaces/{workspaceId}/inbox/follows` | Own permitted Observe-rule follows |
 | GET | `/v1/api/workspaces/{workspaceId}/api-tokens` | Session token metadata |
 | GET | `/v1/api/workspaces/{workspaceId}/audit-events` | Owner/admin audit |
 | GET | `/v1/api/workspaces/{workspaceId}/integrations` | Integration metadata |
@@ -96,6 +98,8 @@ own closed role/scope catalog.
 The [workspace alert guide](/guides/workspace-alerts/) describes immutable source
 identity, explicit event closure, fresh original-owner migration and optional
 configuration-revision-bound channel delivery.
+The [personal inbox guide](/guides/workspace-inbox/) covers self follows/read state,
+snapshot mark-all and unassigned original-owner legacy metadata/archive.
 
 ## Runtime capability and legacy routes
 

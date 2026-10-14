@@ -76,7 +76,8 @@ acceptance, not that a person received or read a message.
 Only finite positive evidence is assembled for delivery. Rule descriptions and
 untrusted source text are not interpolated into provider messages. These outbound
 channel outcomes are separate from the personal in-app notification inbox. This
-worker does not create personal inbox entries.
+worker does not create personal inbox entries. Users can independently choose
+[personal inbox follows](/guides/workspace-inbox/) of canonical alert occurrences.
 
 ## Legacy migration
 
@@ -88,7 +89,8 @@ are not converted into workspace evidence.
 
 Old global alert CRUD, history, templates/test-fire and evaluator producers are
 retired. The separate personal notification family does not acquire workspace
-ownership through this migration. Other legacy ownership/stream families and
+ownership through this migration. The personal inbox has its own explicit
+follow/read contract and legacy metadata/archive handling. Other ownership/stream families and
 hosted operational monitoring remain separate acceptance work.
 
 See [cluster enrollment](/guides/cluster-authentication/) and the matching
