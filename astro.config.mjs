@@ -68,6 +68,7 @@ export default defineConfig({
                 label: 'Guides',
                 items: [
                     { label: 'Cluster Authentication', slug: 'guides/cluster-authentication' },
+                    { label: 'Workspace Observe Alerts', slug: 'guides/workspace-alerts' },
                     { label: 'Read-only Assistants', slug: 'guides/readonly-assistants' },
                     { label: 'Community Builds', slug: 'guides/community-builds' },
                     { label: 'Workflow Lifecycle', slug: 'guides/workflow-lifecycle' },

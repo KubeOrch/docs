@@ -20,7 +20,8 @@ definitions and inspecting scoped evidence. Hosted deployment acceptance remains
   producing immutable review records.
 - Proposed Plans, approval requests and decisions. Approval does not apply changes.
 - Encrypted notification channel management and explicit test delivery.
-  Automatic workspace alerts remain unavailable.
+- Workspace Observe alert rules and failure history, with optional encrypted
+  channel delivery. See [Workspace Observe Alerts](/guides/workspace-alerts/).
 
 ## Separate gates
 
