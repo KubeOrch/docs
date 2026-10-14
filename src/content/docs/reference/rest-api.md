@@ -92,7 +92,8 @@ own closed role/scope catalog.
 
 ## Runtime capability and legacy routes
 
-`GET /v1/api/runtime-capabilities` is public and reports deployment mode and
+`GET /v1/api/runtime-capabilities` requires an authenticated interactive session
+(the legacy auth middleware rejects scoped API tokens) and reports deployment mode and
 unavailable surfaces. Hosted closes legacy direct infrastructure families.
 Community is not permission to use legacy global resources as scoped objects.
 Scoped workflow run/live routes remain unavailable; legacy build execution is

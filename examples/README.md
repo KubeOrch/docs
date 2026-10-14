@@ -9,7 +9,8 @@ python examples/local-metadata.py --core-url http://localhost:3000/v1/api --cred
 ```
 
 The example uses no proxy/redirect, requires an explicit loopback HTTP origin,
-logs in, creates a uniquely named workspace/environment/empty draft application,
+checks anonymous capability reads fail with 401, logs in, checks authenticated
+capability reads succeed, creates a uniquely named workspace/environment/empty draft application,
 and reads context/Explain/Diagnose. It verifies identity joins, explicit missing
 observations and the deterministic provider-unavailable contract. It prints only
 a fixed success message. It never registers an Agent, runs a build or contacts

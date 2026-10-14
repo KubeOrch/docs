@@ -45,6 +45,16 @@ def main():
     base = args.core_url.rstrip('/')
     token = None
 
+    # Runtime capability metadata is protected by interactive session auth.
+    try:
+        with opener.open(Request(base + '/runtime-capabilities'), timeout=15):
+            raise RuntimeError('Runtime capabilities unexpectedly allowed an anonymous read')
+    except HTTPError as exc:
+        status = exc.code
+        exc.close()
+        if status != 401:
+            raise RuntimeError('Unexpected anonymous capability status') from None
+
     def call(method, endpoint, body=None, key=None):
         time.sleep(0.3)
         headers = {'Accept': 'application/json', 'Content-Type': 'application/json'}
@@ -73,6 +83,9 @@ def main():
     token = login.get('token')
     if not isinstance(token, str) or not token:
         raise RuntimeError('Login did not return a private session')
+    capabilities = call('GET', '/runtime-capabilities')
+    if not isinstance(capabilities, dict) or not isinstance(capabilities.get('workspaceBuildsAvailable'), bool):
+        raise RuntimeError('Authenticated runtime capability contract failed')
     marker = 'docs-example-' + secrets.token_hex(6)
     workspace = call('POST', '/workspaces', {'name': marker}, marker + '-workspace')
     workspace_id = workspace['id']
