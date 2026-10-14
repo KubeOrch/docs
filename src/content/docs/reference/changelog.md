@@ -29,6 +29,13 @@ not certify a published binary, every architecture, every CNI or a hosted servic
 
 ## Remaining gates
 
+The later workspace-extension source slice replaces personal catalog preferences
+with explicit workspace status/revisions and original-owner migration. The
+component picker uses the workflow's canonical workspace. See
+[Workspace Extensions](/guides/plugin-development/). This controls editor
+discovery and does not install CRDs or authorize cluster execution. Remaining
+legacy families below are not closed by this one migration.
+
 - Signed release identities and verified public installers/images.
 - Production CA issuance/rotation and operational trust distribution.
 - Approved deployment execution and hosted source execution.
