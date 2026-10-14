@@ -85,5 +85,7 @@ cannot be safely converted by guessing a workspace. Install scoped Observe
 instead. Base64 encoding is not encryption; any legacy credential must receive
 the same protected-storage and rotation treatment as other secrets.
 
-The matching [Agent installation source](https://github.com/KubeOrch/agent/blob/main/docs/helm-installation.md)
-contains chart details. Public main may lag the candidate; verify the selected source revision.
+The matching local Agent checkout's `docs/helm-installation.md` contains chart
+details. That candidate document is not yet on public main. The
+[Agent repository](https://github.com/KubeOrch/agent) is a discovery location;
+obtain the reviewed checkout/revision before following its chart instructions.

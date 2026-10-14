@@ -76,8 +76,9 @@ cannot prove every included namespace. Missing amounts do not mean zero.
 
 The catalog has no apply, exec, build, delete, arbitrary proxy, events or log-tail
 tool. Pagination is bounded and does not fetch later pages automatically.
-[CLI MCP source](https://github.com/KubeOrch/cli/blob/main/docs/READONLY-MCP.md)
-documents arguments and finite validators.
+The matching local CLI checkout's `docs/READONLY-MCP.md` documents arguments and
+finite validators. This candidate document is not yet on public main. The
+[CLI repository](https://github.com/KubeOrch/cli) is a discovery location.
 
 ## Versioned skill
 

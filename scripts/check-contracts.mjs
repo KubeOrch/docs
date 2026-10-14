@@ -78,6 +78,7 @@ const ui = JSON.parse(await readFile(path.join(sources['--ui'], 'package.json'),
 for (const script of ['dev', 'type-check', 'test:run', 'build', 'start']) if (!ui.scripts[script]) throw new Error(`UI script missing: ${script}`);
 await readFile(path.join(sources['--ui'], 'app/runtime-config.js/route.ts'), 'utf8');
 await readFile(path.join(sources['--agent'], 'charts/kubeorch-agent/values.schema.json'), 'utf8');
+for (const [key, sourceFile] of [['--core', 'docs/CONFINED_BUILDS.md'], ['--cli', 'docs/READONLY-MCP.md'], ['--agent', 'docs/helm-installation.md']]) await readFile(path.join(sources[key], sourceFile), 'utf8');
 const cliMod = await readFile(path.join(sources['--cli'], 'go.mod'), 'utf8');
 if (!/^go 1\.25(?:\.\d+)?$/m.test(cliMod)) throw new Error('CLI toolchain contract changed; review docs');
 const temporary = await mkdtemp(path.join(os.tmpdir(), 'kubeorch-doc-contract-'));

@@ -90,6 +90,7 @@ push. Unknown validation/policy and unavailable cost remain explicit; no SBOM,
 scan or provenance evidence is synthesized.
 
 Shared Docker storage/kernel isolation, signed published artifacts and production
-builder operations remain operator/release gates. Current code details are in
-[Core confinement documentation](https://github.com/KubeOrch/core/blob/main/docs/CONFINED_BUILDS.md);
-select the matching candidate revision.
+builder operations remain operator/release gates. Current details are in
+`docs/CONFINED_BUILDS.md` inside the matching local Core checkout. That candidate
+document is not yet on public main; the [Core repository](https://github.com/KubeOrch/core)
+is a discovery location, not a published copy of this build implementation.
