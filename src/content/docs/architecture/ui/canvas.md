@@ -21,5 +21,5 @@ Build handoff produces a new immutable desired snapshot and proposed Plan.
 The live canvas's saved Application/Workflow image is not silently changed.
 Review the actual immutable record and its unknown/unavailable checks.
 
-Legacy Community direct execution is a separate compatibility path, not a
-capability of the scoped application canvas.
+Legacy direct execution is retired in all modes. Saving an Application/Workflow
+definition or refreshing direct inventory does not execute the canvas.

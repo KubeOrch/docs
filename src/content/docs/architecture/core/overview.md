@@ -18,8 +18,8 @@ starts the dedicated mTLS Agent listener. The HTTP API defaults to port 3000.
 | `templates` | Managed manifest assets included in the runtime image |
 | `docs/openapi.yaml` | Public operation/schema contract |
 
-Hosted mode fences unsafe legacy routes/services/jobs. Community compatibility
-does not remove authorization requirements. Native confined build startup
+Unsafe global direct routes/services/jobs are retired in all modes; Community
+direct inventory has separate workspace/namespace ownership. Native confined build startup
 requires operator configuration, daemon/buildx preflight and indexes. The stock
 image contains neither build driver nor Docker socket.
 

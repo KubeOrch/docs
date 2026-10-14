@@ -68,6 +68,7 @@ for (const variable of new Set(text.match(/\bKUBEORCH_[A-Z_]+\b/g))) {
 const main = await readFile(path.join(sources['--core'], 'main.go'), 'utf8');
 for (const variable of new Set(text.match(/\bAGENT_TLS_[A-Z_]+\b/g))) if (!main.includes(`"${variable}"`)) throw new Error(`Agent listener variable missing: ${variable}`);
 if (!coreText.includes('os.Getenv("NOTIFICATION_ALLOWED_ORIGINS")')) throw new Error('Notification operator policy changed');
+if (!coreText.includes('os.Getenv("DIRECT_CLUSTER_ALLOWED_ORIGINS")')) throw new Error('Direct inventory operator policy changed');
 const sourceMap = { core: sources['--core'], cli: sources['--cli'], ui: sources['--ui'], agent: sources['--agent'] };
 for (const match of text.matchAll(/https:\/\/github\.com\/KubeOrch\/(core|cli|ui|agent)\/blob\/main\/([^\s)]+)\)/g)) {
   const source = sourceMap[match[1]];

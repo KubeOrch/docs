@@ -50,5 +50,7 @@ the live Application's saved image remains unchanged. See
 
 Community workflows retain their own legacy graph/history schema. Scoped workflow
 migration stores bounded history under its workspace parent with mutation fences.
-Legacy global clusters/resources and streams are not automatically attributed
-to workspaces. Hosted closes those unsupported families.
+Global legacy cluster/resource handlers, streams and direct monitors are retired
+in both modes. Community direct connections have separate explicit workspace/
+environment/namespace ownership and fresh credentials; their inventory is not
+persisted legacy history. See [direct inventory](/guides/direct-inventory/).

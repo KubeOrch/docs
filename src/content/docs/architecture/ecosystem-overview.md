@@ -28,9 +28,10 @@ and makes local review artifacts.
 
 ## Execution limits
 
-Scoped workflow execution and approved deployment remain unavailable. Legacy
-direct-cluster/resource streams remain Community compatibility paths with separate
-migration gates; they do not become hosted-safe through API metadata.
+Scoped workflow execution and approved deployment remain unavailable. Global
+legacy direct-cluster/resource streams and default/shared execution are retired.
+Community [direct inventory](/guides/direct-inventory/) performs bounded manual
+namespace reads through a separate explicitly owned connection; hosted reports unavailable.
 Native Community builds require operator confinement; stock images and hosted
 mode report unavailable.
 

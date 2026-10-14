@@ -29,6 +29,14 @@ not certify a published binary, every architecture, every CNI or a hosted servic
 
 ## Remaining gates
 
+The later Community direct-inventory slice adds explicitly owned workspace/
+environment/namespace connections, write-only static bearer/inline CA credentials,
+operator-approved literal-IP HTTPS origins and finite manual resource reads.
+It retires global direct handlers, monitors and default/shared execution, and
+offers fresh original-owner replacement or metadata/archive for legacy records.
+See [Community Direct Inventory](/guides/direct-inventory/). Hosted direct access,
+deployment execution and Agent context/alert joins are not added by this slice.
+
 The later personal workspace-inbox source slice replaces global notices/streams
 with explicit self follows of canonical Observe rules, bounded current-authority
 snapshots and durable personal read state. Legacy records expose only original-owner
