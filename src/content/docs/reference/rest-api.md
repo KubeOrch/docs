@@ -77,6 +77,9 @@ It prints no JWT, password or customer response body.
 | GET | `/v1/api/workspaces/{workspaceId}/clusters` | Scoped Observe registrations |
 | GET | `/v1/api/workspaces/{workspaceId}/clusters/{clusterId}/resources` | Redacted inventory |
 | POST | `/v1/api/workspaces/{workspaceId}/agent-registrations` | Owner/admin enrollment creation |
+| GET | `/v1/api/workspaces/{workspaceId}/alerts/rules` | Session-only scoped Observe rules |
+| POST | `/v1/api/workspaces/{workspaceId}/alerts/rules` | Unrestricted owner/admin rule creation |
+| GET | `/v1/api/workspaces/{workspaceId}/alerts/events` | Session-only authorized failure occurrences |
 | GET | `/v1/api/workspaces/{workspaceId}/api-tokens` | Session token metadata |
 | GET | `/v1/api/workspaces/{workspaceId}/audit-events` | Owner/admin audit |
 | GET | `/v1/api/workspaces/{workspaceId}/integrations` | Integration metadata |
@@ -89,6 +92,10 @@ This is a navigation index, not an exhaustive copied schema. See dedicated
 [Agent](/guides/cluster-authentication/), [build](/guides/community-builds/) and
 [assistant](/guides/readonly-assistants/) contracts. All operations enforce their
 own closed role/scope catalog.
+
+The [workspace alert guide](/guides/workspace-alerts/) describes immutable source
+identity, explicit event closure, fresh original-owner migration and optional
+configuration-revision-bound channel delivery.
 
 ## Runtime capability and legacy routes
 

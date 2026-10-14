@@ -13,6 +13,8 @@ responses and evidence cannot restore an old tenant's data. Account identity
 and selection are part of the request fence.
 
 Scoped inventory and build consumers read actual persisted snapshots/job states.
+The workspace Alerts page reads scoped rules/events and fences workspace/session
+changes. Its event history is separate from personal in-app notifications.
 Build progress uses structured codes, not raw subprocess streams.
 Unavailable/unknown amounts are not zero and missing observations are not healthy.
 

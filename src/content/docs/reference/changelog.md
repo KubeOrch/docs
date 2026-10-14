@@ -29,6 +29,13 @@ not certify a published binary, every architecture, every CNI or a hosted servic
 
 ## Remaining gates
 
+The later workspace Observe-alert source slice adds finite failed Pod/Job rules,
+immutable UID-deduplicated events, current authority/source fencing and optional
+encrypted channel delivery with permanent attempt records. It retires old global
+alert consumers and supports explicit original-owner fresh rule replacement.
+See [Workspace Observe Alerts](/guides/workspace-alerts/). Personal in-app
+notifications and other legacy ownership families remain separate work.
+
 The later scoped Compose-upload source slice adds persisted workspace/environment/
 namespace import jobs, safe positive analysis, cancellation and explicitly reviewed
 new Application drafts. Original-owner migration replaces old inputs with fresh

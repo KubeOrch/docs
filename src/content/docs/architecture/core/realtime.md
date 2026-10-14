@@ -14,7 +14,12 @@ historical state; revocation/replacement/removal withholds removed observations.
 Application mapping requires canonical workspace/environment/application labels.
 A refresh does not force a Kubernetes relist.
 
-Legacy Community SSE includes workflow/resource/log/import surfaces. Those global
+Scoped [Observe alerts](/guides/workspace-alerts/) evaluate current persisted
+failure facts and maintain immutable UID-deduplicated events. The UI reads bounded
+scoped lists; it does not subscribe to the old global alert stream. Optional
+channel attempts use durable source/authority locks and permanent delivery records.
+
+Legacy Community SSE includes workflow/resource/log surfaces. Those global
 watcher/cache identities are not automatically workspace-isolated. Scoped workflow
 live streams remain unavailable; hosted closes unsupported legacy families.
 General cross-instance stream/job migration remains an open gate.
