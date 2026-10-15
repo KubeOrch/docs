@@ -85,6 +85,8 @@ it with fresh supported inputs. This retains the old connection ID while replaci
 its primary record and erasing the old configuration. It does not import raw
 resource caches or establish current observation evidence. Archive replaces the
 primary legacy record with minimal metadata and a permanent replay receipt.
+Resource tombstones use an internal name derived only from their ID so retained
+legacy unique indexes permit multiple archives without preserving old names.
 Inaccessible legacy auxiliary records are not treated as current inventory.
 
 Global legacy cluster/resource/metrics, direct diagnostics/log/terminal handlers,
