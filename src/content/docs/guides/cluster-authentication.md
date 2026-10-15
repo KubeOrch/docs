@@ -79,11 +79,11 @@ omitted. Refresh reads the latest persisted snapshot; it does not command a reli
 
 ## Legacy direct connections
 
-Community retains direct kubeconfig, token, certificate, service-account and
-OIDC adapters. Hosted mode disables those legacy surfaces. Their global identities
-cannot be safely converted by guessing a workspace. Install scoped Observe
-instead. Base64 encoding is not encryption; any legacy credential must receive
-the same protected-storage and rotation treatment as other secrets.
+Global direct adapters are retired in all modes. Their personal/shared/default
+identities cannot be converted by guessing a workspace. Community has a separate
+[bounded direct inventory](/guides/direct-inventory/) path using an explicit
+workspace, environment, namespace, approved literal-IP HTTPS origin and fresh
+static bearer/inline CA credentials. Hosted direct infrastructure remains unavailable.
 
 The matching local Agent checkout's `docs/helm-installation.md` contains chart
 details. That candidate document is not yet on public main. The

@@ -19,9 +19,10 @@ failure facts and maintain immutable UID-deduplicated events. The UI reads bound
 scoped lists; it does not subscribe to the old global alert stream. Optional
 channel attempts use durable source/authority locks and permanent delivery records.
 
-Legacy Community SSE includes workflow/resource/log surfaces. Those global
-watcher/cache identities are not automatically workspace-isolated. Scoped workflow
-live streams remain unavailable; hosted closes unsupported legacy families.
+Legacy direct resource/log streams, workflow direct producers and background
+direct monitors are retired in all modes. A registered global legacy workflow
+status stream is not scoped execution support. Community direct inventory uses explicit manual GETs,
+without watches or cached snapshots. Scoped workflow live streams remain unavailable.
 General cross-instance stream/job migration remains an open gate.
 
 UI consumers cancel/discard responses on logout or selection changes. A bounded
@@ -29,5 +30,5 @@ in-flight HTTP request is not a linearizable revocation barrier; subsequent
 requests load current grants. New Agent log/event/exec assistant contracts are
 unavailable.
 
-Community terminal compatibility uses single-use server tickets, not JWT query
-parameters. See [data flow](/architecture/data-flow/).
+Direct terminals are retired. The generic single-use server-ticket primitive
+does not advertise an Agent exec tool. See [data flow](/architecture/data-flow/).

@@ -23,6 +23,6 @@ Plans are immutable proposals. Approval requests/decisions are durable and forbi
 creator self-approval, but no Plan executor is exposed here. Unknown validation/
 policy and unavailable cost are retained, not synthesized.
 
-Legacy Community executor code remains a compatibility surface. It is not the
-scoped workflow runtime or hosted permission path. See [lifecycle](/guides/workflow-lifecycle/)
+Legacy direct execution, default/shared connection fallback and direct diagnostic
+client construction are retired in all modes. See [lifecycle](/guides/workflow-lifecycle/)
 and [build confinement](/guides/community-builds/).

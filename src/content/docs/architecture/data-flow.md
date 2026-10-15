@@ -35,9 +35,12 @@ digest. Durable publication creates immutable records and a proposed Plan.
 Cancellation/revision/lease/replay fences protect current authority.
 Live Application/Workflow/Kubernetes state is unchanged.
 
-## Legacy terminal compatibility
+## Direct inventory and terminal limits
 
-Community legacy terminals use a short-lived single-use Mongo-backed ticket
-issued through authenticated HTTP, then consumed on WebSocket upgrade. Session
-JWTs in query strings are rejected. Hosted issuance/execution remains disabled.
-This path is not an Agent exec tool or scoped deployment surface.
+Community [direct inventory](/guides/direct-inventory/) performs four bounded
+namespaced GET lists with current membership/source claims. It does not persist
+raw resource history or provide writes, logs, terminals or Agent observations.
+
+Legacy direct terminal issuance/execution is retired in all modes. The generic
+single-use Mongo-backed ticket primitive remains separately tested; it is not an
+available direct terminal or Agent exec API. Session JWTs do not belong in URLs.

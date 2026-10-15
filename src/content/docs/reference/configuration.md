@@ -68,6 +68,13 @@ feature-specific direct process settings. Allow exact approved destinations;
 never use a customer-provided URL as an operator allowlist decision.
 Native builder settings are prefixed and listed in [build setup](/guides/community-builds/).
 
+`DIRECT_CLUSTER_ALLOWED_ORIGINS` is an unprefixed comma-separated list of exact
+canonical literal-IP HTTPS origins. It defaults to none; any malformed entry
+closes the entire direct policy. Community direct inventory also requires the
+persistent encryption key. The policy is checked before each read; see
+[direct inventory](/guides/direct-inventory/). This does not enable hosted access
+or legacy direct execution.
+
 ## UI and Community runtime
 
 `NEXT_PUBLIC_API_URL` must be the **browser-visible** Core API base, such as

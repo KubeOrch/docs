@@ -22,10 +22,9 @@ checks and server counts rather than optimistic unread decrements.
 Build progress uses structured codes, not raw subprocess streams.
 Unavailable/unknown amounts are not zero and missing observations are not healthy.
 
-Legacy Community SSE uses authenticated fetch-based streams where supported.
-Hosted unavailable
-families stay quiet. General legacy cross-instance cache/stream/job migration
-is not inferred from these client request fences.
-
-Terminal compatibility acquires a single-use ticket through authenticated HTTP
-before WebSocket upgrade. No session JWT belongs in a query string.
+Direct connections use explicit manual inventory reads, write-only credential
+forms and account/epoch/workspace/grant request fences. The old global cluster
+selection/default store, resource/log streams and terminal consumers are retired.
+Unavailable families stay quiet. General legacy cross-instance cache/stream/job
+migration is not inferred from these client request fences. No session JWT belongs
+in a query string.

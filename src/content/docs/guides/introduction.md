@@ -32,9 +32,10 @@ resources exist in Kubernetes. Approved deployment execution, hosted builds,
 Agent logs/exec tools, signed public releases, production CA provisioning, live
 OpenCost reconciliation, hosted restore and partner onboarding need their own evidence.
 
-Legacy direct-cluster/workflow code remains in Community mode. It does not confer
-workspace ownership or authorize hosted use. Scoped workflows currently support
-definitions and history; their execution routes remain unavailable.
+Global legacy direct-cluster/workflow execution is retired in all modes.
+Community supports separate [manual direct inventory](/guides/direct-inventory/)
+with explicit ownership and operator-approved credentials. Scoped workflows
+currently support definitions and history; their execution routes remain unavailable.
 
 | Component | Responsibility |
 | --- | --- |

@@ -68,6 +68,7 @@ export default defineConfig({
                 label: 'Guides',
                 items: [
                     { label: 'Cluster Authentication', slug: 'guides/cluster-authentication' },
+                    { label: 'Community Direct Inventory', slug: 'guides/direct-inventory' },
                     { label: 'Workspace Observe Alerts', slug: 'guides/workspace-alerts' },
                     { label: 'Personal Workspace Inbox', slug: 'guides/workspace-inbox' },
                     { label: 'Read-only Assistants', slug: 'guides/readonly-assistants' },

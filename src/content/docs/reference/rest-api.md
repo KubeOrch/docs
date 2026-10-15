@@ -76,6 +76,9 @@ It prints no JWT, password or customer response body.
 | GET | `/v1/api/workspaces/{workspaceId}/applications/{applicationId}/diagnose` | Supported current failure facts |
 | GET | `/v1/api/workspaces/{workspaceId}/clusters` | Scoped Observe registrations |
 | GET | `/v1/api/workspaces/{workspaceId}/clusters/{clusterId}/resources` | Redacted inventory |
+| GET | `/v1/api/workspaces/{workspaceId}/direct-clusters` | Session-only Community connection metadata |
+| POST | `/v1/api/workspaces/{workspaceId}/direct-clusters` | Unrestricted owner/admin fresh connection |
+| GET | `/v1/api/workspaces/{workspaceId}/direct-clusters/{clusterId}/resources` | Manual finite namespace inventory |
 | POST | `/v1/api/workspaces/{workspaceId}/agent-registrations` | Owner/admin enrollment creation |
 | GET | `/v1/api/workspaces/{workspaceId}/alerts/rules` | Session-only scoped Observe rules |
 | POST | `/v1/api/workspaces/{workspaceId}/alerts/rules` | Unrestricted owner/admin rule creation |
@@ -100,12 +103,15 @@ identity, explicit event closure, fresh original-owner migration and optional
 configuration-revision-bound channel delivery.
 The [personal inbox guide](/guides/workspace-inbox/) covers self follows/read state,
 snapshot mark-all and unassigned original-owner legacy metadata/archive.
+The [direct inventory guide](/guides/direct-inventory/) covers Community-only
+static credentials, operator-approved origins, current source/namespace fencing,
+fresh legacy replacement and metadata/archive.
 
 ## Runtime capability and legacy routes
 
 `GET /v1/api/runtime-capabilities` requires an authenticated interactive session
 (the legacy auth middleware rejects scoped API tokens) and reports deployment mode and
-unavailable surfaces. Hosted closes legacy direct infrastructure families.
-Community is not permission to use legacy global resources as scoped objects.
+unavailable surfaces. `workspaceDirectClustersAvailable` gates Community's new
+explicit direct family. Global legacy direct infrastructure is retired in all modes.
 Scoped workflow run/live routes remain unavailable; legacy build execution is
 retired. A path appearing in old code is not evidence of hosted support.
