@@ -13,9 +13,17 @@ Diagnostic findings cite fresh observed evidence and suggest checks; they do not
 execute fixes or claim a cause. Namespace-restricted aggregates stay unavailable
 when attribution cannot establish every namespace.
 
-Workspace workflow editing/history retains existing visual patterns. Saving,
-publishing or restoring a scoped definition does not run it. Scoped runtime
-buttons follow unavailable behavior rather than pretending a local graph runs.
+Workspace workflow editing/history retains existing visual patterns. Creation
+requires an explicit environment and immutable namespace. New nodes use that
+namespace; detail/history/compare responses are fenced by current account,
+selection, workflow identity and grants. Every mutation captures the parent
+revision and exact retry key. Current access failures clear old graphs/history.
+
+The canvas accepts supported typed namespaced definitions and key references;
+literal environment/Secret values, unknown/plugin/raw-manifest fields and runtime
+state are unavailable. Saving, publishing or restoring a definition does not run
+it. Old personal run/SSE/diagnostic consumers are retired. See the
+[workflow contract](/guides/workflow-lifecycle/) for history and legacy replacement.
 
 Build handoff produces a new immutable desired snapshot and proposed Plan.
 The live canvas's saved Application/Workflow image is not silently changed.

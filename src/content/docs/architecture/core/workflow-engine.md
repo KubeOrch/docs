@@ -7,11 +7,18 @@ Stage 1 separates application definitions, scoped workflow history and proposed
 changes. Application save/export performs no Kubernetes write. Template rendering
 uses saved canonical component values and stamps stable ownership/Pod labels.
 
-Workspace workflows support CRUD, bounded versions/restore and run-history reads.
-Their run/live/diagnostic/fix paths return unavailable until execution ownership
-exists. Explicit original-owner migration removes the active legacy cluster link
-without deleting resources. Mongo revision and operation/read leases fence
-migration and concurrent legacy activity.
+Workspace workflows store one immutable explicit environment/namespace binding
+and typed authored graphs. Current grants protect detail, bounded metadata lists
+and every historical version/compare/restore. Public revisions, permanent UUID
+receipts, finite history budgets and shared membership claims fence operations.
+Run history, execution, live streams, diagnostics and fixes remain unavailable.
+
+Original-owner fresh replacement uses supported new input under the same ID and
+resets history; it does not copy unproven graphs or run output. Minimal legacy
+metadata/archive is separate. Persistent old operation/read leases, pending
+migrations and active/conflicting children stay quarantined rather than being
+cleared by a timer. Personal workflow persistence/streams and dashboard/search
+aggregates are retired in all modes. See [workflow lifecycle](/guides/workflow-lifecycle/).
 
 Native confined Community builds have separate current application/member authority.
 Only a pinned source and supported Dockerfile can produce a registry-verified digest.

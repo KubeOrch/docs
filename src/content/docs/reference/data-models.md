@@ -48,8 +48,16 @@ the live Application's saved image remains unchanged. See
 
 ## Legacy compatibility
 
-Community workflows retain their own legacy graph/history schema. Scoped workflow
-migration stores bounded history under its workspace parent with mutation fences.
+Supported workflows retain the documented snake_case graph DTO with explicit
+`environmentId`, namespace and revision. The current graph and every embedded
+snapshot have the same immutable workspace/environment/namespace identity.
+Public metadata lists omit graphs; current detail/history validates the complete
+parent. Authored definitions are distinct from observed resources and run output.
+
+Unattributed older workflows require explicit original-owner fresh replacement
+under the same ID, resetting history, or minimal metadata/archive. Old separate
+version/run rows are inaccessible. Pending migration and old durable operation/
+read leases are not automatically discarded.
 Global legacy cluster/resource handlers, streams and direct monitors are retired
 in both modes. Community direct connections have separate explicit workspace/
 environment/namespace ownership and fresh credentials; their inventory is not

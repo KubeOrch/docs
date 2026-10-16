@@ -79,6 +79,9 @@ It prints no JWT, password or customer response body.
 | GET | `/v1/api/workspaces/{workspaceId}/direct-clusters` | Session-only Community connection metadata |
 | POST | `/v1/api/workspaces/{workspaceId}/direct-clusters` | Unrestricted owner/admin fresh connection |
 | GET | `/v1/api/workspaces/{workspaceId}/direct-clusters/{clusterId}/resources` | Manual finite namespace inventory |
+| GET | `/v1/api/workspaces/{workspaceId}/workflow-definitions` | Session-only authorized definition metadata |
+| POST | `/v1/api/workspaces/{workspaceId}/workflow-definitions` | Explicit environment/namespace saved definition |
+| GET | `/v1/api/workspaces/{workspaceId}/workflow-definitions/{id}/versions` | Current authorized bounded history |
 | POST | `/v1/api/workspaces/{workspaceId}/agent-registrations` | Owner/admin enrollment creation |
 | GET | `/v1/api/workspaces/{workspaceId}/alerts/rules` | Session-only scoped Observe rules |
 | POST | `/v1/api/workspaces/{workspaceId}/alerts/rules` | Unrestricted owner/admin rule creation |
@@ -106,6 +109,9 @@ snapshot mark-all and unassigned original-owner legacy metadata/archive.
 The [direct inventory guide](/guides/direct-inventory/) covers Community-only
 static credentials, operator-approved origins, current source/namespace fencing,
 fresh legacy replacement and metadata/archive.
+The [workflow lifecycle](/guides/workflow-lifecycle/) covers immutable environment/
+namespace definitions, current historical scope, numeric parent revisions and
+permanent UUID replay, finite lists/history and original-owner fresh replacement.
 
 ## Runtime capability and legacy routes
 
@@ -113,5 +119,7 @@ fresh legacy replacement and metadata/archive.
 (the legacy auth middleware rejects scoped API tokens) and reports deployment mode and
 unavailable surfaces. `workspaceDirectClustersAvailable` gates Community's new
 explicit direct family. Global legacy direct infrastructure is retired in all modes.
-Scoped workflow run/live routes remain unavailable; legacy build execution is
-retired. A path appearing in old code is not evidence of hosted support.
+Personal workflow CRUD/history/SSE, dashboard/search projections and legacy build
+execution are retired in both modes. Scoped workflow run/live/diagnostic/fix and
+run-history routes remain unavailable. A path appearing in old code is not
+evidence of hosted support.

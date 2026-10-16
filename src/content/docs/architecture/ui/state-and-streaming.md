@@ -28,3 +28,10 @@ selection/default store, resource/log streams and terminal consumers are retired
 Unavailable families stay quiet. General legacy cross-instance cache/stream/job
 migration is not inferred from these client request fences. No session JWT belongs
 in a query string.
+
+Workflow list/editor/history/compare captures explicit workspace, workflow,
+environment/namespace, current role/grants and account epoch. Old personal
+collection fallback and workflow SSE connection maps are retired. Mutations use
+current parent revisions and stable UUID receipts; an uncertain action retains
+its exact retry rather than silently starting a different operation. Role/grant
+changes and 403/404 access failures remove the old editor/history population.

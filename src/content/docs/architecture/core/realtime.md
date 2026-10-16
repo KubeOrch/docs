@@ -19,10 +19,11 @@ failure facts and maintain immutable UID-deduplicated events. The UI reads bound
 scoped lists; it does not subscribe to the old global alert stream. Optional
 channel attempts use durable source/authority locks and permanent delivery records.
 
-Legacy direct resource/log streams, workflow direct producers and background
-direct monitors are retired in all modes. A registered global legacy workflow
-status stream is not scoped execution support. Community direct inventory uses explicit manual GETs,
-without watches or cached snapshots. Scoped workflow live streams remain unavailable.
+Legacy direct resource/log streams, personal workflow streams/producers and
+background direct monitors are retired in all modes. Personal workflow and
+pod-log broker keys cannot subscribe or publish. Community direct inventory uses
+explicit manual GETs without watches or cached snapshots. Scoped workflow live
+streams and execution remain unavailable.
 General cross-instance stream/job migration remains an open gate.
 
 UI consumers cancel/discard responses on logout or selection changes. A bounded

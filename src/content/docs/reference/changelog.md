@@ -29,6 +29,14 @@ not certify a published binary, every architecture, every CNI or a hosted servic
 
 ## Remaining gates
 
+The later workflow definition/history source slice adds explicit immutable
+environment/namespace binding, current scope proof for every historical graph,
+finite metadata lists, public revisions/permanent replay and explicit fresh
+original-owner replacement or minimal archive. It retires personal CRUD/history/
+SSE, global dashboard/search and direct pod-log compatibility. See
+[Application and Workflow Lifecycle](/guides/workflow-lifecycle/). This adds saved
+intent and history authority, without execution, deployment or Agent log tools.
+
 The later Community direct-inventory slice adds explicitly owned workspace/
 environment/namespace connections, write-only static bearer/inline CA credentials,
 operator-approved literal-IP HTTPS origins and finite manual resource reads.
