@@ -29,6 +29,14 @@ not certify a published binary, every architecture, every CNI or a hosted servic
 
 ## Remaining gates
 
+Account/platform security evidence now has separate self/current-platform-admin
+query boundaries, bounded durable attempt/completion records and private-free
+labels. Existing workspace audit remains distinct. Local CLI release manifests
+can be verified against an explicitly trusted key and declared local binaries;
+production signing/publication and promotion gates remain external. See
+[Account Security Evidence](/guides/security-evidence/) and
+[Release Verification](/guides/release-verification/).
+
 The credential ownership source slice adds current unrestricted owner/admin
 management under explicit registry-credentials and notification-destinations
 families, write-only replacement, finite metadata and permanent operation/test

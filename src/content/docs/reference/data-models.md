@@ -24,6 +24,7 @@ documents and legacy snake_case workflow DTOs are not interchangeable.
 | Plan | Immutable desired revision/diff/evidence proposal with review state |
 | Workspace build | Current application authority, pinned source, stages/revision and immutable publication IDs |
 | Audit event | Bounded actor/resource/action/outcome identities, never customer payload or secrets |
+| Security audit event | Separate account/platform evidence, trusted IDs and fixed labels,90-day retention |
 
 ## Desired and observed state
 
