@@ -29,9 +29,12 @@ not certify a published binary, every architecture, every CNI or a hosted servic
 
 ## Remaining gates
 
-The local release-manifest source contract now supports explicit Ed25519 signing
-and offline verification of declared files and pinned image metadata. No trust
-root, publication, platform support or promotion is inferred. See
+Account/platform security evidence now has separate self/current-platform-admin
+query boundaries, bounded durable attempt/completion records and private-free
+labels. Existing workspace audit remains distinct. Local CLI release manifests
+can be verified against an explicitly trusted key and declared local binaries;
+production signing/publication and promotion gates remain external. See
+[Account Security Evidence](/guides/security-evidence/) and
 [Release Verification](/guides/release-verification/).
 
 The credential ownership source slice adds current unrestricted owner/admin
