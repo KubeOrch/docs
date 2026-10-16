@@ -29,6 +29,13 @@ not certify a published binary, every architecture, every CNI or a hosted servic
 
 ## Remaining gates
 
+The credential ownership source slice adds current unrestricted owner/admin
+management under explicit registry-credentials and notification-destinations
+families, write-only replacement, finite metadata and permanent operation/test
+receipts. Personal/global credential handlers, helpers and historical workspace
+aliases retire; original owners retain minimal metadata/archive or explicit fresh
+replacement. See [Workspace Credentials](/guides/workspace-credentials/).
+
 The later workflow definition/history source slice adds explicit immutable
 environment/namespace binding, current scope proof for every historical graph,
 finite metadata lists, public revisions/permanent replay and explicit fresh

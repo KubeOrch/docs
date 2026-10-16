@@ -17,6 +17,8 @@ documents and legacy snake_case workflow DTOs are not interchangeable.
 | Agent session | Registration-bound expiring mTLS bearer lease and increasing heartbeat sequence |
 | Observation | Redacted source snapshot with canonical labels and freshness |
 | IntegrationConnection | Encrypted provider connection, lifecycle/revision and safe metadata |
+| Registry credential | Explicit workspace metadata, write-only bound secret, revision and permanent receipts |
+| Notification destination | Explicit workspace metadata, write-only provider config, revision and finite use claims |
 | Artifact | Immutable OCI repository/digest, pinned source and optional evidence references |
 | Release | Immutable application revision and Artifact set |
 | Plan | Immutable desired revision/diff/evidence proposal with review state |
@@ -47,6 +49,12 @@ the live Application's saved image remains unchanged. See
 [build handoff](/guides/community-builds/).
 
 ## Legacy compatibility
+
+Credential management uses schema2 workspace parents and positive metadata;
+provider configuration and secrets never enter responses. Same-ID fresh legacy
+replacement advances the old revision, copying no old credentials/configuration.
+Unknown outbound test results retain a permanent consumed attempt and claim;
+exact replay does not resend. See [Workspace Credentials](/guides/workspace-credentials/).
 
 Supported workflows retain the documented snake_case graph DTO with explicit
 `environmentId`, namespace and revision. The current graph and every embedded
