@@ -29,6 +29,11 @@ not certify a published binary, every architecture, every CNI or a hosted servic
 
 ## Remaining gates
 
+The local release-manifest source contract now supports explicit Ed25519 signing
+and offline verification of declared files and pinned image metadata. No trust
+root, publication, platform support or promotion is inferred. See
+[Release Verification](/guides/release-verification/).
+
 The credential ownership source slice adds current unrestricted owner/admin
 management under explicit registry-credentials and notification-destinations
 families, write-only replacement, finite metadata and permanent operation/test
