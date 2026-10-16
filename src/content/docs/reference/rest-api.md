@@ -90,6 +90,8 @@ It prints no JWT, password or customer response body.
 | GET | `/v1/api/workspaces/{workspaceId}/inbox/follows` | Own permitted Observe-rule follows |
 | GET | `/v1/api/workspaces/{workspaceId}/api-tokens` | Session token metadata |
 | GET | `/v1/api/workspaces/{workspaceId}/audit-events` | Owner/admin audit |
+| GET | `/v1/api/account/security-events` | Current account security evidence |
+| GET | `/v1/api/platform/security-events` | Current database platform-admin evidence |
 | GET | `/v1/api/workspaces/{workspaceId}/integrations` | Integration metadata |
 | GET | `/v1/api/workspaces/{workspaceId}/registry-credentials` | Current unrestricted owner/admin credential metadata |
 | POST | `/v1/api/workspaces/{workspaceId}/registry-credentials` | Fresh write-only registry configuration with UUID/revision |

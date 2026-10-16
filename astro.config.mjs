@@ -72,6 +72,7 @@ export default defineConfig({
                     { label: 'Workspace Observe Alerts', slug: 'guides/workspace-alerts' },
                     { label: 'Personal Workspace Inbox', slug: 'guides/workspace-inbox' },
                     { label: 'Workspace Credentials', slug: 'guides/workspace-credentials' },
+                    { label: 'Account Security Evidence', slug: 'guides/security-evidence' },
                     { label: 'Read-only Assistants', slug: 'guides/readonly-assistants' },
                     { label: 'Community Builds', slug: 'guides/community-builds' },
                     { label: 'Workflow Lifecycle', slug: 'guides/workflow-lifecycle' },
