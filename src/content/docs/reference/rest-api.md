@@ -91,6 +91,10 @@ It prints no JWT, password or customer response body.
 | GET | `/v1/api/workspaces/{workspaceId}/api-tokens` | Session token metadata |
 | GET | `/v1/api/workspaces/{workspaceId}/audit-events` | Owner/admin audit |
 | GET | `/v1/api/workspaces/{workspaceId}/integrations` | Integration metadata |
+| GET | `/v1/api/workspaces/{workspaceId}/registry-credentials` | Current unrestricted owner/admin credential metadata |
+| POST | `/v1/api/workspaces/{workspaceId}/registry-credentials` | Fresh write-only registry configuration with UUID/revision |
+| GET | `/v1/api/workspaces/{workspaceId}/notification-destinations` | Current unrestricted owner/admin destination metadata |
+| POST | `/v1/api/workspaces/{workspaceId}/notification-destinations` | Fresh write-only notification configuration with UUID/revision |
 | GET | `/v1/api/workspaces/{workspaceId}/applications/{applicationId}/costs` | Authorized observed costs |
 | POST | `/v1/api/workspaces/{workspaceId}/artifacts` | Immutable evidence registration |
 | POST | `/v1/api/workspaces/{workspaceId}/applications/{applicationId}/releases` | Immutable binding |
@@ -104,6 +108,10 @@ own closed role/scope catalog.
 The [workspace alert guide](/guides/workspace-alerts/) describes immutable source
 identity, explicit event closure, fresh original-owner migration and optional
 configuration-revision-bound channel delivery.
+The [workspace credential guide](/guides/workspace-credentials/) covers current
+management authority, finite metadata, permanent operation receipts and explicit
+test outcomes. Historical workspace registry/channel aliases and personal/global
+credential routes are retired; their old success schemas remain deprecated.
 The [personal inbox guide](/guides/workspace-inbox/) covers self follows/read state,
 snapshot mark-all and unassigned original-owner legacy metadata/archive.
 The [direct inventory guide](/guides/direct-inventory/) covers Community-only

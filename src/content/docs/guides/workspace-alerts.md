@@ -60,7 +60,9 @@ Rules default to no delivery. Owners/admins can select up to two enabled workspa
 channels with encrypted, write-only credentials. A rule stores each channel ID
 and configuration revision. A credential/configuration change requires explicitly
 reviewing and updating that reference; the worker does not adopt new credentials
-automatically. Explicit channel tests retain their existing revision behavior.
+automatically. The [workspace credential manager](/guides/workspace-credentials/)
+uses the explicit notification-destinations family. Tests consume a revision and
+permanent attempt; exact retries never resend, including unknown outcomes.
 
 Each event/channel/revision has a durable attempt record consumed before HTTP.
 The worker uses current authority/source fences and the channel's configured

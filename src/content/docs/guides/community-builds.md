@@ -32,11 +32,15 @@ An unrestricted workspace owner/admin interactive session manages encrypted,
 write-only registry credentials under:
 
 ```text
-GET /v1/api/workspaces/{workspaceId}/registries
-POST /v1/api/workspaces/{workspaceId}/registries
+GET /v1/api/workspaces/{workspaceId}/registry-credentials
+POST /v1/api/workspaces/{workspaceId}/registry-credentials
 ```
 
-Legacy migration requires the original owner and explicit fresh credentials.
+Fresh legacy replacement requires the original owner and explicit new credentials.
+It advances the old revision, so captured references require review. Historical
+workspace and global registry routes are retired. See
+[Workspace Credentials](/guides/workspace-credentials/) for permanent retries,
+explicit test outcomes and original-owner metadata/archive.
 Connection testing performs provider authentication; a 401 is not success.
 Build submission uses a stored ID/revision reference, never a password body.
 
