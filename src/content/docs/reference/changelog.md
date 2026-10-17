@@ -116,3 +116,14 @@ does not establish stock-container support. An approved Plan does not deploy.
 [CLI releases](https://github.com/KubeOrch/cli/releases) are discovery locations.
 Their existence is not proof that they contain this candidate. Verify the
 selected publisher identity, digest, evidence and architecture before promotion.
+
+## Rollout and operator recovery source slice
+
+Opt-in current Deployment controller rollout evidence adds explicit revision/UID
+lineage and watch coverage, a manual inventory read and a fifteenth read-only MCP
+tool. Local operator cold Mongo/config backup, authenticated private bundles,
+clean restore preparation and external one-shot scheduling are available in the
+matching CLI source. The new Cloud contract validates/renders signed-artifact
+hosted Kubernetes configuration. Publication/deployment and hosted recovery are
+separate operating evidence. See [rollouts](/guides/deployment-rollouts/) and
+[local recovery](/guides/operator-recovery/).
