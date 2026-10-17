@@ -63,6 +63,7 @@ It prints no JWT, password or customer response body.
 | POST | `/v1/api/workspaces` | Session-only workspace/owner bootstrap |
 | GET | `/v1/api/workspaces` | Session-only discovery |
 | GET | `/v1/api/workspaces/{workspaceId}` | Authorized workspace |
+| GET | `/v1/api/workspaces/{workspaceId}/usage` | Session-only unrestricted owner/admin metadata counts |
 | GET | `/v1/api/workspaces/{workspaceId}/members` | Memberships |
 | PATCH | `/v1/api/workspaces/{workspaceId}/members/{memberId}/access-scope` | Owner/admin session grant CAS |
 | GET | `/v1/api/workspaces/{workspaceId}/environments` | Authorized cursor list |

@@ -127,3 +127,15 @@ matching CLI source. The new Cloud contract validates/renders signed-artifact
 hosted Kubernetes configuration. Publication/deployment and hosted recovery are
 separate operating evidence. See [rollouts](/guides/deployment-rollouts/) and
 [local recovery](/guides/operator-recovery/).
+
+## Metadata admission and operating evidence source slice
+
+Durable per-workspace metadata admission now covers14 previously accumulating
+families and internal writers; current owner/admin usage is available manually
+in Settings. Pending/unknown admissions remain charged. Fixed CLI operating probes
+record private current status and local transitions, while closed Core telemetry
+removes raw request/panic text from the new operational family. Offline Cloud
+onboarding/status exports bind signed metadata and explicit evidence without
+deployment or outside messaging. C05/C06/C07 retain broader operating gates.
+See [usage](/guides/workspace-usage/) and
+[operating evidence](/guides/operating-evidence/).

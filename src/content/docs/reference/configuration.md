@@ -28,6 +28,7 @@ assuming arbitrary nested environment names.
 | `TOKEN_REFRESH_MAX_AGE_DAYS` | `KUBEORCH_TOKEN_REFRESH_MAX_AGE_DAYS` | 7 |
 | `TEMPLATES_DIR` | `KUBEORCH_TEMPLATES_DIR` | ./templates |
 | `CLUSTER_LOG_TTL_HOURS` | `KUBEORCH_CLUSTER_LOG_TTL_HOURS` | 24 |
+| `WORKSPACE_LIMITS_JSON` | `KUBEORCH_WORKSPACE_LIMITS_JSON` | Closed lower-only metadata admission profile; see usage guide |
 
 Generate random keys privately and persist them across restarts. Bootstrap may
 write ignored config; a read-only/missing config cannot be treated as durable
