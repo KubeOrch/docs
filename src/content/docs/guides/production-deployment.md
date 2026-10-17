@@ -59,3 +59,25 @@ Record full source/image identities, architecture, configuration schema, trust
 material ownership, tested permissions, recovery evidence and rollback procedure.
 No remote deployment or publication is performed by these docs. Review
 [release status](/reference/changelog/) before treating a candidate as production.
+
+## Reviewed hosted contract and local recovery tooling
+
+The local Cloud source includes a strict hosted.v1 contract and `hostedctl.py`
+validate/render commands. It authenticates explicit release metadata through a
+trusted local CLI/key, then renders Core/UI with separate HTTP/mTLS services,
+existing Secret references, default-deny policies, explicit egress and bounded
+security/resources. It performs no apply/download. Only declared AMD64 Core/UI
+artifacts are accepted by the current release catalog. See the matching Cloud
+`hosted/OPERATING-MODEL.md`, bootstrap and runbook; source validation does not
+prove image publication, a hosted runtime, CNI enforcement or production HA.
+
+Core GET `/v1/ready` checks bounded Mongo/startup dependencies; use `/v1/` for
+liveness. Readiness never proves recovered records. Signup must be disabled in
+the actual nested AUTH.BUILTIN.SIGNUP_ENABLED configuration after provisioning.
+Use read-only protected config/key mounts and current operator-owned trust.
+
+[Local recovery](/guides/operator-recovery/) now has encrypted cold capture and
+fresh target preparation tooling. Actual hosted backups, offsite storage,
+scheduler execution, recovery objectives and provider operations retain gates.
+Namespace ResourceQuota limits in the renderer do not implement per-workspace
+logical API quotas; C06 remains separate.

@@ -75,6 +75,7 @@ It prints no JWT, password or customer response body.
 | GET | `/v1/api/workspaces/{workspaceId}/applications/{applicationId}/explain` | Deterministic evidence |
 | GET | `/v1/api/workspaces/{workspaceId}/applications/{applicationId}/diagnose` | Supported current failure facts |
 | GET | `/v1/api/workspaces/{workspaceId}/clusters` | Scoped Observe registrations |
+| GET | `/v1/api/workspaces/{workspaceId}/agent-registrations/{registrationId}/rollouts/deployments/{resourceId}` | Current UID-bound controller evidence; `agents:rollouts:read` |
 | GET | `/v1/api/workspaces/{workspaceId}/agent-registrations/{registrationId}/events` | Finite current-UID state facts; `agents:events:read` |
 | GET | `/v1/api/workspaces/{workspaceId}/agent-registrations/{registrationId}/logs` | Opted-in finite structured Pod log facts; `agents:logs:read` |
 | GET | `/v1/api/workspaces/{workspaceId}/clusters/{clusterId}/resources` | Redacted inventory |
