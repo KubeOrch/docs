@@ -68,14 +68,21 @@ Origins may optionally end in `/v1/api`; other paths/queries/userinfo are reject
 | `kubeorch_application_context` | `context:read` |
 | `kubeorch_application_explain`, `kubeorch_application_diagnose` | `insights:read` |
 | `kubeorch_application_costs` | `costs:read` |
+| `kubeorch_agent_events_page` | `agents:events:read` |
+| `kubeorch_agent_log_page` | `agents:logs:read` |
 
 All except discovery require explicit workspace selection; an API token must
 already know its workspace. Current membership/token grants are loaded on each
 Core request. Namespace-restricted cost aggregates remain denied when attribution
 cannot prove every included namespace. Missing amounts do not mean zero.
 
-The catalog has no apply, exec, build, delete, arbitrary proxy, events or log-tail
-tool. Pagination is bounded and does not fetch later pages automatically.
+The fourteen-tool catalog includes finite Agent event and structured Pod log
+reads with explicit registration, environment, namespace and resource selection.
+Only current-UID positive state and opted-in `kubeorch.workload-log.v1` facts
+are admitted; raw messages and plaintext are omitted. See
+[Agent evidence](/guides/agent-evidence/). The catalog has no apply, exec, build,
+delete, arbitrary proxy or live-follow tool. Pagination is bounded and does not
+fetch later pages automatically.
 The matching local CLI checkout's `docs/READONLY-MCP.md` documents arguments and
 finite validators. This candidate document is not yet on public main. The
 [CLI repository](https://github.com/KubeOrch/cli) is a discovery location.

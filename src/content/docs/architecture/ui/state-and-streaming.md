@@ -35,3 +35,10 @@ collection fallback and workflow SSE connection maps are retired. Mutations use
 current parent revisions and stable UUID receipts; an uncertain action retains
 its exact retry rather than silently starting a different operation. Role/grant
 changes and 403/404 access failures remove the old editor/history population.
+
+Agent-backed Pod/Job inventory offers manual finite event reads; opted-in Pods
+also offer structured log facts. Requests bind the current resource UID, account,
+workspace, namespace and environment, carry real abort signals, and use a fixed
+five-minute window for pagination. Closing, switching resource/kind, logout or
+access loss removes the old population. Missing history remains unavailable.
+These reads do not start a live stream. See [Agent evidence](/guides/agent-evidence/).
