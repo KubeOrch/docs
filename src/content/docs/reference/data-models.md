@@ -16,6 +16,7 @@ documents and legacy snake_case workflow DTOs are not interchangeable.
 | Agent registration | Workspace/environment/namespace, closed capability/resource grant, status |
 | Agent session | Registration-bound expiring mTLS bearer lease and increasing heartbeat sequence |
 | Observation | Redacted source snapshot with canonical labels and freshness |
+| Agent evidence | Current session/resource UID positive state or structured Pod logs; shared 128-batch bound and 15-minute retention |
 | IntegrationConnection | Encrypted provider connection, lifecycle/revision and safe metadata |
 | Registry credential | Explicit workspace metadata, write-only bound secret, revision and permanent receipts |
 | Notification destination | Explicit workspace metadata, write-only provider config, revision and finite use claims |

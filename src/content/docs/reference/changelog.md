@@ -27,6 +27,15 @@ observation, authenticated HTTP/browser workflows, controlled native builds,
 registry manifest verification and source test/build checks. These checks do
 not certify a published binary, every architecture, every CNI or a hosted service.
 
+## Agent evidence source slice
+
+Opt-in Agent producers now collect positive Pod/Job state events and annotated
+structured Pod log facts. Core stores bounded, session/UID-bound evidence and
+serves explicit scoped finite reads. Inventory offers manual reads and orchcli
+adds two read-only MCP tools. These additions require matching reviewed source;
+raw logs, live follow and mutations remain unavailable. See
+[Agent evidence](/guides/agent-evidence/).
+
 ## Remaining gates
 
 Account/platform security evidence now has separate self/current-platform-admin
