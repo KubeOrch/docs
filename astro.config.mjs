@@ -71,6 +71,8 @@ export default defineConfig({
                     { label: 'Agent Events and Structured Logs', slug: 'guides/agent-evidence' },
                     { label: 'Deployment Rollouts', slug: 'guides/deployment-rollouts' },
                     { label: 'Local Backup and Clean Restore', slug: 'guides/operator-recovery' },
+                    { label: 'Workspace Admission Usage', slug: 'guides/workspace-usage' },
+                    { label: 'Operating and Onboarding Evidence', slug: 'guides/operating-evidence' },
                     { label: 'Community Direct Inventory', slug: 'guides/direct-inventory' },
                     { label: 'Workspace Observe Alerts', slug: 'guides/workspace-alerts' },
                     { label: 'Personal Workspace Inbox', slug: 'guides/workspace-inbox' },
