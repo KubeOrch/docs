@@ -10,6 +10,7 @@ orchcli --help
 orchcli init --help
 orchcli start --help
 orchcli stop --help
+orchcli clean --help
 orchcli mcp --help
 ```
 
@@ -20,6 +21,7 @@ orchcli mcp --help
 | `orchcli status` | Report configured service state |
 | `orchcli logs --tail 50 core` | Bounded Core logs; review privately |
 | `orchcli stop` | Stop services while preserving volumes |
+| `orchcli clean --force` | Remove project containers, networks and volumes without prompting |
 | `orchcli restart` | Restart configured services |
 | `orchcli debug` | Local connectivity diagnostics |
 | `orchcli exec core sh` | Interactive operator container command |
@@ -41,6 +43,12 @@ Automatic installation/cloning is not required by the documented acceptance path
 `orchcli stop --volumes` destroys the configured project volumes.
 Use it only for intentional disposable-data removal. Do not present it as a
 routine restart or database connectivity fix.
+
+`orchcli clean` removes the containers, networks and volumes created by the
+configured project's Compose file, including database data. It never deletes
+local source checkouts, Docker images or build caches. In an interactive
+terminal it asks for confirmation; `orchcli clean --force` skips the prompt, and
+non-interactive runs require `--force`.
 
 Current source help is authoritative. The docs contract check builds the CLI into
 a temporary directory and checks these actual commands/flags; it does not
