@@ -14,16 +14,21 @@
   "dependencies": {
     "@astrojs/sitemap": "3.7.4",
     "@astrojs/starlight": "0.42.6",
-    "astro": "7.3.8",
+    "astro": "7.5.3",
     "sharp": "0.35.5"
   },
   "engines": {
-    "node": ">=22.19.0",
+    "node": ">=22.24.0",
     "npm": ">=9.6.5"
   },
   "overrides": {
     "postcss-nested": {
-      "postcss-selector-parser": "7.1.6"
-    }
+      "postcss-selector-parser": "7.1.8"
+    },
+    "svgo": {
+      "css-select": "7.0.0",
+      "css-what": "8.1.0"
+    },
+    "domutils": "4.1.2"
   }
 }

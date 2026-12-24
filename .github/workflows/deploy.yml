@@ -20,7 +20,7 @@ jobs:
       - name: Install, build, and upload your site
         uses: withastro/action@15aa0a5a1e067940253e3b259413ab2ae882a740 # v5
         with:
-          node-version: '22.19.0'
+          node-version: '22.24.0'
           package-manager: 'npm@11.6.2'
       - name: Audit dependency graph
         run: npm audit
