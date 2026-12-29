@@ -16,6 +16,8 @@ npm run preview -- --host 127.0.0.1
 
 For editing, use `npm run dev`. Keep development and preview servers on loopback.
 
+The build publishes `/llms.txt` and a Markdown copy of every documentation page at its path with a `.md` suffix, for example `/guides/introduction.md`. Both are generated from `src/content/docs` during the build.
+
 ## Verification
 
 ```sh

@@ -37,5 +37,33 @@ for (const file of files) {
     localLinks++;
   }
 }
+let markdownPages = 0;
+try {
+  const llms = await readFile(path.join(root, 'llms.txt'), 'utf8');
+  if (!llms.startsWith('# KubeOrch Docs\n')) errors.push('/llms.txt: missing title');
+  for (const match of llms.matchAll(/\]\((https:\/\/docs\.kubeorch\.dev\/[^)]+\.md)\)/g)) {
+    const url = new URL(match[1]);
+    const target = path.resolve(root, '.' + decodeURIComponent(url.pathname));
+    if (target !== root && !target.startsWith(root + path.sep)) throw new Error('llms.txt link escapes output');
+    try {
+      const info = await stat(target);
+      if (!info.isFile() || info.size === 0) errors.push(`/llms.txt: missing Markdown page ${url.pathname}`);
+      else markdownPages++;
+    } catch {
+      errors.push(`/llms.txt: missing Markdown page ${url.pathname}`);
+    }
+  }
+  if (markdownPages < 1) errors.push('/llms.txt: no Markdown pages linked');
+} catch {
+  errors.push('/llms.txt: missing');
+}
+if (!errors.length) {
+  for (const file of files) {
+    const html = await readFile(file, 'utf8');
+    const current = '/' + path.relative(root, file).split(path.sep).join('/');
+    if (current.startsWith('/404')) continue;
+    if (!html.includes('rel="alternate" type="text/markdown"')) errors.push(`${current}: missing Markdown alternate link`);
+  }
+}
 if (errors.length) throw new Error(errors.join('\n'));
-console.log(`Verified ${files.length} built pages and ${localLinks} local links/assets. External publication is not checked.`);
+console.log(`Verified ${files.length} built pages, ${markdownPages} Markdown pages and ${localLinks} local links/assets. External publication is not checked.`);
