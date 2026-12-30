@@ -1,0 +1,30 @@
+{
+  "ignored": [
+    {
+      "url": "https://your-core.example",
+      "reason": "Placeholder URL for documentation examples"
+    },
+    {
+      "url": "https://YOUR_AGENT_ENDPOINT",
+      "reason": "Placeholder URL for documentation examples"
+    },
+    {
+      "url": "https://blog.kubeorch.dev",
+      "reason": "Future blog site not yet deployed"
+    },
+    {
+      "url": "https://docs.kubeorch.dev/404/",
+      "reason": "Self-referential 404 page link"
+    }
+  ],
+  "ignoredPrefixes": [
+    {
+      "prefix": "http://localhost",
+      "reason": "Local development URLs"
+    },
+    {
+      "prefix": "http://127.0.0.1",
+      "reason": "Local development URLs"
+    }
+  ]
+}
