@@ -1,0 +1,26 @@
+name: Check External Links
+
+on:
+  schedule:
+    # Run daily at 03:00 UTC
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-external-links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Install, build, and upload your site
+        uses: withastro/action@15aa0a5a1e067940253e3b259413ab2ae882a740 # v5
+        with:
+          node-version: '22.24.0'
+          package-manager: 'npm@11.6.2'
+      - name: Check external links
+        run: npm run check:external
+        continue-on-error: true

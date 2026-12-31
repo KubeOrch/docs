@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "check:site": "node scripts/check-site.mjs",
+    "check:external": "node scripts/check-site.mjs --external",
     "check:contracts": "node scripts/check-contracts.mjs"
   },
   "dependencies": {

@@ -21,10 +21,15 @@ For editing, use `npm run dev`. Keep development and preview servers on loopback
 ```sh
 npm audit
 npm run check:site
+npm run check:external
 npm run check:contracts -- --core ../core --cli ../cli --ui ../ui --agent ../Agent
 ```
 
 Contract verification requires matching source checkouts; pass absolute paths for isolated worktrees. It checks documented routes against Core OpenAPI, actual built CLI help, configuration source and frontend scripts.
+
+The external link check runs daily via GitHub Actions and reports broken links without blocking PRs. Run `npm run check:external` locally to verify external links; known exceptions (placeholder URLs like `https://your-core.example` and localhost URLs) are skipped.
+
+Known exceptions are configured in `scripts/external-links-ignore.json` with a reason for each entry. To add a new exception, edit that file and include the URL and a brief reason.
 
 [The local API example](examples/README.md) creates only saved metadata and reads redacted context using an explicitly selected loopback Core and private test credential. It never deploys or runs builds.
 
